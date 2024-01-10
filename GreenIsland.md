@@ -1,6 +1,6 @@
 # Sun Fringe and Tsys
 ## 2023-09-22, black LPDA
-![all_freq_coeff2d](https://github.com/IAA-BURSTT/document/assets/28125085/56cb8b49-fc32-4a30-96ca-12c3908c8299)
+![all_freq_coeff2d](https://github.com/BURSTT-ASIAA/document/assets/28125085/56cb8b49-fc32-4a30-96ca-12c3908c8299)
 ![all_freq_tsys2d](https://github.com/IAA-BURSTT/document/assets/28125085/a015fa4b-4289-4912-9e88-36652622cb0d)
 
 
