@@ -1,5 +1,4 @@
 
-
 When the pulse search program (bonsai) issues a detection trigger to all stations (servers running bursttd), it is desirable to record the DAQ configuration at the moment for all stations and if all stations respond accordingly, e.g., if data is saved properly. Therefore, the DAQ configuration should be logged regularly, and a trigger summary is generated. These information are collected to a monitoring server.
 
 
@@ -11,7 +10,9 @@ On each DAQ server:
 *~/burstt-log/
 ** station/ : station configuration
 ** fpga/ :  FPGA configuration log, including bitcode and beamforming matrix.
+** bfm2/ : 2nd beamforming matrix written to ring buffers, as well as its log
 ** trigger/: trigger summary for every event
+** figures/: plots such noise spectra
 
 On monitor server:
 *~/burstt-monior/ : where summary and log are uploaded to for monitoring
@@ -42,11 +43,14 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 
 * /data/kylin/bin/copy2BFM.py >> /data/wsh/bin/copy2BFM-id.py: additional string argument is assigned as unique BFM ID. Copy the files to sub-folder under BFM/ (instead of BFM/).
 
+* rudp64/write_2nd_matrix_64.py >> write_2nd_matrix_64_log.py : keep log at ~/burstt-log/bfm2/bfm2-burstt*-ring*.log whenever it is called, and save matrix to npz file stored in  ~/burstt-log/bfm2
 
 ===New scripts===
 /data/wsh/script
 
-* genTrigSummary.sh: 
+* configLogDir.sh: create burstt-log folder and sub-folders under ${HOME}
+
+* genTrigSummary.sh:  to be called after '''sendsocket''' saving all data
 
 * uploadDAQLog.sh: for uploading station config and FPGA log, regularly by cron
 
@@ -91,7 +95,7 @@ ELV	878.7997
 XYZ	/data/wsh/config/LONGTIEN_64_dgps.config
 </pre>
 
-==FPGA configuration==
+==DAQ configuration==
 
 ===FPGA bitcode===
 
@@ -110,7 +114,7 @@ when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_
  # timestamp | IP | bitcode | error code (0=normal)
  2024-06-03T00:53:59.652899	192.168.40.232	/home/ubuntu/rfsoc/model_slx/frb_bf16_4a/outputs/frb_bf16_4a_2023-11-23_1821.fpg	0
 
-===Beamforming matrix (BFM)===
+===1st Beamforming matrix (BFM) to FPGA===
 * beamforming matrix if there's any, e.g., 16-bit bitcode does not use BFM.
 
 The BFM log is kept separately from bitcode log because it is more frequently changed.
@@ -122,12 +126,38 @@ For example:
 2024-06-03T15:05:28.266667	192.168.40.232	BFM/bf16-20240529/fpga3.pos.npy
 </pre>
 
+===2nd Beamforming matrix to ring buffer===
+
+log at '''bfm2/bfm2-[HOSTNAME]-ring[ring ID].log
+
+for example, use 2m separation and mask 3rd row at Nantou station:
+
+<pre>
+(rfsoc) [ubuntu@burstt5 rudp64]$ ./write_2nd_matrix_64_log.py 0 -s 2. -t 2nd -m '3'
+...
+save BFM2 to [/home/ubuntu/burstt-log/bfm2/bfm2-burstt5-ring0-4row-s2.0-b-1.5-m1110.npz]
+
+(rfsoc) [ubuntu@burstt5 rudp64]$ ./write_2nd_matrix_64_log.py 1 -s 2. -t 2nd -m '3'
+...
+save BFM2 to [/home/ubuntu/burstt-log/bfm2/bfm2-burstt5-ring1-4row-s2.0-b-1.5-m1110.npz]
+</pre>
+
+
+<pre>
+(rfsoc) [ubuntu@burstt5 burstt-log]$ tail  bfm2/bfm2-burstt5-ring*.log
+==> bfm2/bfm2-burstt5-ring0.log <==
+2024-06-05T02:02:45.495240	/home/ubuntu/burstt-log/bfm2/bfm2-burstt5-ring0-4row-s2.0-b-1.5-m1110.npz
+
+==> bfm2/bfm2-burstt5-ring1.log <==
+2024-06-05T02:02:46.930476	/home/ubuntu/burstt-log/bfm2/bfm2-burstt5-ring1-4row-s2.0-b-1.5-m1110.npz
+
+</pre>
+
+
 ===Server===
 when servers starts bursttd (server config summary). Some information is available in data header and thus no need to duplicate it.
 version |  (header) | 2nd beamform config 
 *bursttd16 keep log at  “/var/log/messages “ but may mix with other system message
-
-* save 2nd BFM (to-do)
 
 ==Trigger summary==
 
