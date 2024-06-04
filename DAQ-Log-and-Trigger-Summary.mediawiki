@@ -1,0 +1,182 @@
+
+
+When the pulse search program (bonsai) issues a detection trigger to all stations (servers running bursttd), it is desirable to record the DAQ configuration at the moment for all stations and if all stations respond accordingly, e.g., if data is saved properly. Therefore, the DAQ configuration should be logged regularly, and a trigger summary is generated. These information are collected to a monitoring server.
+
+
+==Overview==
+
+Logs of different parts are kept separately, depending on the expected frequency they will be changed.
+
+On each DAQ server:
+*~/burstt-log/
+** station/ : station configuration
+** fpga/ :  FPGA configuration log, including bitcode and beamforming matrix.
+** trigger/: trigger summary for every event
+
+On monitor server:
+*~/burstt-monior/ : where summary and log are uploaded to for monitoring
+
+
+===Guildlines===
+Idea: dedicated logs accessible for all users, as every user will has his/her own account (currently all use ubuntu or frbobs…). The format should be human readable for easy monitoring and analysis.
+
+
+* Date and Time: UTC is preferred as there will are international stations. ISO 8601 format for date & time, e.g. “20240528T01:00:00Z ”
+* The number of columns of a log file should be fixed for easily parsing. TBD
+
+===Application===
+* Monitoring DAQ configuration of all stations: what DAQ mode (16-bit, bf16, bf64, etc.), which bitcode and BFM.
+* Estimate source direction: use '''antenna coordinates''', '''trigger time''', and '''beamforming matrix''', given the SNR distribution vs beams from bonsai. 
+* Real-time VLBI: collecting baseband data from all stations to monitoring server and processing.
+* Look up files for offline data analysis
+
+==Modifications==
+(by SH) 
+
+
+* zcu216_100g_config.py >> zcu216_100g_config_log.py : keep log at ~/burstt-log/fpga/config-fpga*.log whenever it is called
+* zcu216_bf16_writeBFM.py >> zcu216_bf16_writeBFM_log.py: 
+** additional string argument is assigned as unique BFM ID (same as that in copy2BFM.py)
+** keep log at ~/burstt-log/fpga/bfm-fpga*.log whenever it is called
+* reload_burstt5.py: containing the two scripts above. Additional argument --bfmid for passing BFM ID to  zcu216_bf16_writeBFM_log.py
+
+* /data/kylin/bin/copy2BFM.py >> /data/wsh/bin/copy2BFM-id.py: additional string argument is assigned as unique BFM ID. Copy the files to sub-folder under BFM/ (instead of BFM/).
+
+
+===New scripts===
+/data/wsh/script
+
+* genTrigSummary.sh: 
+
+* uploadDAQLog.sh: for uploading station config and FPGA log, regularly by cron
+
+==Station configuration==
+
+station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set to read-only (mode 444).
+* Station ID: 3-letter uppercase. Tentative ID listed in the table.
+{| class="wikitable" style="text-align:center;"
+! style="background:#FFE5B4" | station code
+! style="background:#FFE5B4" | full name
+|-
+| FUS || Fushan, Ilan
+|-
+| LTN || Longtien, Nantou
+|-
+| FUG || Cape Fuguei
+|-
+| GRN|| Green Island
+|}
+
+
+* WGS84 coordinates (LATittude, LONgitude, ELeVation)
+** read from PM3T GNSS RTK module, 海大監測網： [http://140.121.130.224/ http://140.121.130.224/]  module name: ASIAAT*
+* Antenna coordinates (XYZ): used for beamforming 
+** Note: 16-ch beamforming only uses median separation in X coordinate(E-W direction).
+
+For example:  
+for Fushan station (Stn-Fushan.txt)
+<pre>
+STN	FUS
+LAT	24:45:23.41411
+LON	121:34:53.93382
+ELV	642.9882
+XYZ	/data/wsh/config/LONGTIEN_64_dgps.config
+</pre>
+for Nantou station (Stn-Longtien.txt):
+<pre>
+STN	LTN
+LAT	23:42:52.49877
+LON	120:49:27.77502
+ELV	878.7997
+XYZ	/data/wsh/config/LONGTIEN_64_dgps.config
+</pre>
+
+==FPGA configuration==
+
+===FPGA bitcode===
+
+* fpga/config-fpga[IP].log
+
+
+regularly uploaded to monitor server.
+
+===FPGA===
+when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log:
+* time | FPGA# | bitcode (or its alias) | beamforming matrix file (if any) | successful?
+* time
+* bitcode or its alias
+* load successfully? error code.
+
+ # timestamp | IP | bitcode | error code (0=normal)
+ 2024-06-03T00:53:59.652899	192.168.40.232	/home/ubuntu/rfsoc/model_slx/frb_bf16_4a/outputs/frb_bf16_4a_2023-11-23_1821.fpg	0
+
+===Beamforming matrix (BFM)===
+* beamforming matrix if there's any, e.g., 16-bit bitcode does not use BFM.
+
+The BFM log is kept separately from bitcode log because it is more frequently changed.
+* fpga/bfm-fpga[IP].log
+
+For example:
+<pre>
+2024-06-03T14:59:48.355566	192.168.40.232	BFM/bf16-20240529/fpga3.pos.npy
+2024-06-03T15:05:28.266667	192.168.40.232	BFM/bf16-20240529/fpga3.pos.npy
+</pre>
+
+===Server===
+when servers starts bursttd (server config summary). Some information is available in data header and thus no need to duplicate it.
+version |  (header) | 2nd beamform config 
+*bursttd16 keep log at  “/var/log/messages “ but may mix with other system message
+
+* save 2nd BFM (to-do)
+
+==Trigger summary==
+
+Upon receiving trigger from main station via ''sendsocket'' command (TCP/IP), the DAQ server generate a summary for the event.
+
+* Timestamps
+** estimated arrival time of dispersed puls (at highest frequency?) by bonsai 
+** when bonsai server main station sent out the trigger (sendsocket).
+** receipt time: when a server at main and outrigger station received the trigger. for monitoring network delay. from sendsocket log?
+
+* current DAQ config: bitcode, bf matrix: grabbing from FPGA log.
+* data saved successfully?
+* if yes, local file path (baseband / beam / intensity), e.g.  /burstt#/disk#/data/fpga#.YYYYMMDDhhmmss.bin
+* Are FPGAs synchronized? (check file header)
+* queue of uploading baseband data to central server for VLBI
+
+For example
+
+<pre>
+[ubuntu@burstt9 burstt-monitor]$ cat  trigger/trig-20240603_091608-LTN-burstt5.txt 
+STN	LTN
+TrigTime	20240603_091608
+SendTime	20240603_091608
+RxTime	20240603_091608
+Serv	burstt5
+2024-06-03T16:20:43.336040	192.168.40.232	/home/ubuntu/rfsoc/model_slx/frb_bf16_4a/outputs/frb_bf16_4a_2023-11-23_1821.fpg	0
+2024-06-03T16:20:22.404848	192.168.40.245	/home/ubuntu/rfsoc/model_slx/frb_bf16_4a/outputs/frb_bf16_4a_2023-11-23_1821.fpg	0
+2024-06-03T16:20:01.214066	192.168.40.246	/home/ubuntu/rfsoc/model_slx/frb_bf16_4a/outputs/frb_bf16_4a_2023-11-23_1821.fpg	0
+2024-06-03T16:19:40.000936	192.168.40.249	/home/ubuntu/rfsoc/model_slx/frb_bf16_4a/outputs/frb_bf16_4a_2023-11-23_1821.fpg	0
+2024-06-03T16:20:59.140902	192.168.40.232	BFM/bf16-20240518-b0/fpga3.pos.npy
+2024-06-03T16:20:38.209516	192.168.40.245	BFM/bf16-20240518-b0/fpga2.pos.npy
+2024-06-03T16:20:17.203900	192.168.40.246	BFM/bf16-20240518-b0/fpga1.pos.npy
+2024-06-03T16:19:56.122845	192.168.40.249	BFM/bf16-20240518-b0/fpga0.pos.npy
+
+</pre>
+
+==Monitoring server==
+The logs are regularly uploaded to central monitor server, which collects all log files from all stations.
+** current choice:  bonsai server (burstt9) at Fushan
+
+
+
+* DAQ summary per station
+
+===web monitor or user interface===
+
+* Show latest trigger event: generate plots 
+** waterfall (spectrogram)
+** DM vs arrival time: call back from coarse-grained result of bonsai
+* show recent triggers and types
+* show noise spectra?
+** take 16-bit spectra through embedded Linux of FPGA (zcu216_accum_spec16inp.py), regularly or immediately after trigger?
