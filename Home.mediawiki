@@ -1,0 +1,65 @@
+Welcome to the document wiki!
+
+
+
+
+***
+
+[Testing Archive](https://github.com/IAA-BURSTT/document/wiki/Testing-Archive)
+
+***
+Server Setup
+***
+FPGA Configuration
+***
+
+== Data IO (Andrew, YH) ==
+
+
+===FITS format===
+*intensity data (frq., channel, time)
+
+*header: name, repeater, known source, RA, DEC, galactic long., galactic lat., bonsai snr, bonsai dm … 
+
+===local information===
+
+*RA/DEC… 
+
+===bonsai data===
+
+*saving DM, SN, arrival time of each beam, 4D tp, t_event, arrival time in npz format when triggering
+*saving 100s ringbuffer(intensity and header from intensity server) in binary format when triggering
+
+==pulse search scheme (YH, Somnath)== 
+
+===one FPGA: 16ant ===
+
+===two FPGAs: 64ant===
+
+===reading recorded data: 24hr intensity data ===
+
+===parallel scheme===
+
+==FRB signal analysis (Sujin, SH, Shyam, Sridhar, Tzu-Yin)==
+
+===detection efficiency===
+
+===RFI removal===
+
+* TV band masking
+
+* incoherent masking
+
+==DAQ system(SH)==
+
+log file
+
+FPGA version, configuration
+
+server configuration, bf matrix
+
+status
+
+monitoring system: simple webpage collecting log files from each site
+
+==Database (Andrew, CY, Kyle, YH, Hung-Yu)==
