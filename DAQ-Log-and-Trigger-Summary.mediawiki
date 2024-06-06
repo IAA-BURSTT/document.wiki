@@ -194,11 +194,30 @@ Serv	burstt5
 
 </pre>
 
+==Input Channel Monitoring==
+===Noise spectra===
+
+script ''takeSpec16.sh'' finds all FPGAs linking to the host server, and calls ''zcu216_accum_spec_16inp-save.py'' to save the 16-channel spectra from every FPGA to both npz and png files. The npz file is saved to ''burstt-log/spec/'' whereas the png file to ''burstt-log/figures/''.
+
+<pre>
+...
+# get list of FPGA IPs
+#e.g.  1717502365  0a:4c:50:41:43:51  192.168.40.232  *  ff:50:41:43:51:00:01:00:01:28:1b:5e:4a:0a:4c:50:41:43:41i
+FPGAIPs=( $(cat /var/lib/dnsmasq/dnsmasq.leases | awk -F ' ' '{print $3}'))
+...
+</pre>
+
+The script is routinely called to monitor the input channel status:
+<pre>
+# upload DAQ logs to monitor server
+*/10 * * * *  . /data/wsh/script/uploadDAQLog.sh > /data/wsh/log-uploadDAQLog.txt 2>&1
+# regular noise spectra
+0 * * * * . /data/wsh/script/takeSpec16.sh > /data/wsh/log/log-spec16.txt 2>&1
+</pre>
+
 ==Monitoring server==
 The logs are regularly uploaded to central monitor server, which collects all log files from all stations.
 ** current choice:  bonsai server (burstt9) at Fushan
-
-
 
 * DAQ summary per station
 
