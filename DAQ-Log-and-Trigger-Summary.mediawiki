@@ -6,17 +6,19 @@ When the pulse search program (bonsai) issues a detection trigger to all station
 
 Logs of different parts are kept separately, depending on the expected frequency they will be changed.
 
-On each DAQ server:
+===On each DAQ server===
 *~/burstt-log/
 ** station/ : station configuration
 ** fpga/ :  FPGA configuration log, including bitcode and beamforming matrix.
 ** bfm2/ : 2nd beamforming matrix written to ring buffers, as well as its log
 ** trigger/: trigger summary for every event
+** spec/: 16-bit noise spectra regularly taken directly from FPGA
 ** figures/: plots such noise spectra
 
-On monitor server:
+===On monitor server===
 *~/burstt-monior/ : where summary and log are uploaded to for monitoring
-
+** [3-letter station ID]/ : contain all the sub-folders in previous section.
+** trigger/: for easier sorting  [timestamp]-[Stn ID].txt
 
 ===Guidelines===
 Idea: dedicated logs accessible for all users, as every user will has his/her own account (currently all use ubuntu or frbobs…). The format should be human readable for easy monitoring and analysis.
@@ -25,7 +27,7 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 
 * Date and Time: UTC is preferred as there will are international stations. ISO 8601 format for date & time, e.g. “20240528T01:00:00Z ”
 * The number of columns of a log file should be fixed for easily parsing. TBD
-
+* get server name, e.g., burstt#, using ${HOSTNAME}
 
 ===Application===
 * Monitoring DAQ configuration of all stations: what DAQ mode (16-bit, bf16, bf64, etc.), which bitcode and BFM.
@@ -37,15 +39,15 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 (by SH) 
 
 
-* zcu216_100g_config.py >> zcu216_100g_config_log.py : keep log at ~/burstt-log/fpga/config-fpga*.log whenever it is called
+* zcu216_100g_config.py >> zcu216_100g_config_log.py : keep log at ~/burstt-log/fpga/config-${HOSTNAME}-fpga*.log whenever it is called
 * zcu216_bf16_writeBFM.py >> zcu216_bf16_writeBFM_log.py: 
 ** additional string argument is assigned as unique BFM ID (same as that in copy2BFM.py)
-** keep log at ~/burstt-log/fpga/bfm-fpga*.log whenever it is called
+** keep log at ~/burstt-log/fpga/bfm-${HOSTNAME}-fpga*.log whenever it is called
 * reload_burstt5.py: containing the two scripts above. Additional argument --bfmid for passing BFM ID to  zcu216_bf16_writeBFM_log.py
 
 * /data/kylin/bin/copy2BFM.py >> /data/wsh/bin/copy2BFM-id.py: additional string argument is assigned as unique BFM ID. Copy the files to sub-folder under BFM/ (instead of BFM/).
 
-* rudp64/write_2nd_matrix_64.py >> write_2nd_matrix_64_log.py : keep log at ~/burstt-log/bfm2/bfm2-burstt*-ring*.log whenever it is called, and save matrix to npz file stored in  ~/burstt-log/bfm2
+* rudp64/write_2nd_matrix_64.py >> write_2nd_matrix_64_log.py : keep log at ~/burstt-log/bfm2/bfm2-${HOSTNAME}-ring*.log whenever it is called, and save matrix to npz file stored in  ~/burstt-log/bfm2
 
 ===New scripts===
 /data/wsh/script
@@ -62,7 +64,8 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 ==Station configuration==
 
 station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set to read-only (mode 444).
-* Station ID: 3-letter uppercase. Tentative ID listed in the table.
+* '''Station ID''': 3-letter uppercase. Tentative ID listed in the table
+** used as log folder name.
 {| class="wikitable" style="text-align:center;"
 ! style="background:#FFE5B4" | station code
 ! style="background:#FFE5B4" | full name
@@ -81,6 +84,9 @@ station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set 
 ** read from PM3T GNSS RTK module, 海大監測網： [http://140.121.130.224/ http://140.121.130.224/]  module name: ASIAAT*
 * Antenna coordinates (XYZ): used for beamforming 
 ** Note: 16-ch beamforming only uses median separation in X coordinate(E-W direction).
+* '''server name (SRV)''': list of servers ($HOSTNAME) running bursttd, separated by ',' without space. 1 server have up to 4 FPGAs.
+** used as log folder name
+
 
 For example:  
 for Fushan station (Stn-Fushan.txt)
@@ -90,6 +96,7 @@ LAT	24:45:23.41411
 LON	121:34:53.93382
 ELV	642.9882
 XYZ	/data/wsh/config/LONGTIEN_64_dgps.config
+SRV	burstt1,burstt2,burstt3,burstt4
 </pre>
 for Nantou station (Stn-Longtien.txt):
 <pre>
@@ -98,6 +105,7 @@ LAT	23:42:52.49877
 LON	120:49:27.77502
 ELV	878.7997
 XYZ	/data/wsh/config/LONGTIEN_64_dgps.config
+SRV	burstt5
 </pre>
 
 ==DAQ configuration==
