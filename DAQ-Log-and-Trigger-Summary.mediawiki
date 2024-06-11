@@ -109,6 +109,7 @@ SRV	burstt5
 </pre>
 
 ==DAQ configuration==
+The latest DAQ configurations listed below are compiled in ''burstt-log/LastDAQ-${Stn}-${HOSTNAME}.txt''
 
 ===FPGA bitcode===
 
@@ -246,6 +247,11 @@ which generates output:
 The script ''plotSpec16.py'' can be used to read and plot the npz file, e.g.,
  plotSpec16.py <npz file name>
 
+
+===Beamformed spectra===
+To check if BFMs are working properly, regular taking intensity data
+
+
 ==Monitoring server==
 The logs are regularly uploaded to central monitor server, which collects all log files from all stations.
 ** current choice:  bonsai server (burstt9) at Fushan
@@ -260,3 +266,16 @@ The logs are regularly uploaded to central monitor server, which collects all lo
 * show recent triggers and types
 * show noise spectra?
 ** take 16-bit spectra through embedded Linux of FPGA (zcu216_accum_spec16inp.py), regularly or immediately after trigger?
+
+==Utility Scripts==
+===Current DAQ status: daqStatus.sh===
+* list mounted disks (''df -lh'')
+* check if ''sock2shmd'' and ''bursttd*'' daemons are running (''ps aux | grep '')
+* Check if FPGAs are synchronized by displaying the data header(''disp_header.py /dev/hugepages/{fpga or ring}*'')
+** By default, bf64 (ring*). specify ''16ch'' for ''fpga*''
+ ./daqStatus.sh {bf64,16ch}
+
+===Stop DAQ: stopDAQ.sh===
+* terminate ''bursttd*'' processes by ''sendsocket -cmd 1''
+
+
