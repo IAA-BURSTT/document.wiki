@@ -209,7 +209,7 @@ script ''takeSpec16.sh'' finds all FPGAs linking to the host server, and calls '
 <pre>
 ...
 # get list of FPGA IPs
-#e.g.  1717502365  0a:4c:50:41:43:51  192.168.40.232  *  ff:50:41:43:51:00:01:00:01:28:1b:5e:4a:0a:4c:50:41:43:41i
+# e.g.  1717502365  0a:4c:50:41:43:51  192.168.40.232  *  ff:50:41:43:51:00:01:00:01:28:1b:5e:4a:0a:4c:50:41:43:41
 FPGAIPs=( $(cat /var/lib/dnsmasq/dnsmasq.leases | awk -F ' ' '{print $3}'))
 ...
 </pre>
