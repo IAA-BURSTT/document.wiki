@@ -112,13 +112,7 @@ SRV	burstt5
 
 ===FPGA bitcode===
 
-* fpga/config-fpga[IP].log
-
-
-regularly uploaded to monitor server.
-
-===FPGA===
-when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log:
+when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log ''fpga/config-fpga[IP].log'', which is regularly uploaded to the monitor server:
 * time | FPGA# | bitcode (or its alias) | beamforming matrix file (if any) | successful?
 * time
 * bitcode or its alias
@@ -141,7 +135,7 @@ For example:
 
 ===2nd Beamforming matrix to ring buffer===
 
-log at '''bfm2/bfm2-[HOSTNAME]-ring[ring ID].log
+when using write_2nd_matrix_64_log.py to write 2nd BFM to ring buffer (#0 or #1), an entry will be appended to a log at ''bfm2/bfm2-[HOSTNAME]-ring[ring ID].log'', and npz file will be saved to ''~/burstt-log/bfm2/bfm2-$HOSTNAME-ring[ring id]-[nRow]row-s[separation in m]-b[beam-m1110.npz''
 
 for example, use 2m separation and mask 3rd row at Nantou station:
 
