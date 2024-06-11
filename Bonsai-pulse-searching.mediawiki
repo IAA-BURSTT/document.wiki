@@ -36,6 +36,10 @@
 
 * incoherent masking
 
+==pulsar identification (Sujin)==
+
+[[Pulsar identification]]
+
 ==DAQ system(SH)==
 
 see [[DAQ Log and Trigger Summary]]
