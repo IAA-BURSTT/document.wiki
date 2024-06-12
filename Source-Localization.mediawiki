@@ -1,16 +1,19 @@
 
+Localization goal:
+* <1" angular resolution: >100 km baseline at 600 MHz.
+** <1" angular accuracy: requires ~0.1 ns timing accuracy at 100 km baseline
+
 ==Estimation using beams==
 
 convert (altitude, azimuth) to (RA, DEC)
 
 bonsai returns highest SNR vs beams
 ** select the beam with the highest SNR
-** interpolation 
+** interpolation the 2D distribution
 
 == VLBI ==
 
 ===Clock Synchronization===
-
 
 *GNSS raw data > converted to RINEX format > PPP service (NRCan)
 **
@@ -31,7 +34,7 @@ bonsai returns highest SNR vs beams
 
 ==References==
 ===CHIME/FRB Outriggers===
-*[https://iopscience.iop.org/article/10.3847/1538-3881/ac397a/meta A Clock Stabilization System for CHIME/FRB Outriggers]
-*[https://arxiv.org/abs/2304.10534 Pranav Sanghavi et al., "TONE: A CHIME/FRB Outrigger Pathfinder for localizations of Fast Radio Bursts using Very Long Baseline Interferometry"]
-*[https://arxiv.org/abs/2402.07898 A. Lanman et al., "CHIME/FRB Outriggers: KKO Station System and Commissioning Results"
-*[https://tspace.library.utoronto.ca/handle/1807/125671   Tomas Alberto Cassanelli, "Fast Radio Burst Localization with very Long Baseline Interferometry", PhD dissertation]
+*[https://iopscience.iop.org/article/10.3847/1538-3881/ac397a/meta J. Mena-Parra et al., "A Clock Stabilization System for CHIME/FRB Outriggers", 2022]
+*[https://arxiv.org/abs/2304.10534 Pranav Sanghavi et al., "TONE: A CHIME/FRB Outrigger Pathfinder for localizations of Fast Radio Bursts using Very Long Baseline Interferometry", 2023]
+* [https://arxiv.org/abs/2402.07898 A. Lanman et al., "CHIME/FRB Outriggers: KKO Station System and Commissioning Results", 2024]
+* [https://tspace.library.utoronto.ca/handle/1807/125671   Tomas Alberto Cassanelli, "Fast Radio Burst Localization with very Long Baseline Interferometry", PhD dissertation, 2022]
