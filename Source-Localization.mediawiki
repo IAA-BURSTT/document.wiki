@@ -1,0 +1,37 @@
+
+==Estimation using beams==
+
+convert (altitude, azimuth) to (RA, DEC)
+
+bonsai returns highest SNR vs beams
+** select the beam with the highest SNR
+** interpolation 
+
+== VLBI ==
+
+===Clock Synchronization===
+
+
+*GNSS raw data > converted to RINEX format > PPP service (NRCan)
+**
+
+* calibration with celestial sources, e.g., Sun, Cyg A, etc.
+** How often ?  (CHIME: ~1000s)
+
+* collocated GPS clocks: passed (by KY)
+* GPS clocks at different stations
+
+* Allen deviation (fractional timing uncertainty) vs time span
+** Does it achieve O(0.1 ns)?
+** characterize sources of clock error
+
+===Baseband data===
+
+
+
+==References==
+===CHIME/FRB Outriggers===
+*[https://iopscience.iop.org/article/10.3847/1538-3881/ac397a/meta A Clock Stabilization System for CHIME/FRB Outriggers]
+*[https://arxiv.org/abs/2304.10534 Pranav Sanghavi et al., "TONE: A CHIME/FRB Outrigger Pathfinder for localizations of Fast Radio Bursts using Very Long Baseline Interferometry"]
+*[https://arxiv.org/abs/2402.07898 A. Lanman et al., "CHIME/FRB Outriggers: KKO Station System and Commissioning Results"
+*[https://tspace.library.utoronto.ca/handle/1807/125671   Tomas Alberto Cassanelli, "Fast Radio Burst Localization with very Long Baseline Interferometry", PhD dissertation]
