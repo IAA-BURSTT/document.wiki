@@ -49,6 +49,10 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 
 * rudp64/write_2nd_matrix_64.py >> write_2nd_matrix_64_log.py : keep log at ~/burstt-log/bfm2/bfm2-${HOSTNAME}-ring*.log whenever it is called, and save matrix to npz file stored in  ''~/burstt-log/bfm2''
 
+* ''resetFPGACounters.py'':  for replacing manual interactive part, modified from ''config_arp/zcu_newcontrol.py''
+ resetFPGACounter.py <station code> <cmd>
+** station code: 3 uppercase letters, e.g. 'FUS', 'LTN'
+** cmd: 4 = reset counter,  6 = reset counter and network interface
 ===New scripts===
 /data/wsh/script
 
@@ -57,6 +61,8 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 * genTrigSummary.sh:  to be called after '''sendsocket''' saving all data
 
 * uploadDAQLog.sh: for uploading station config and FPGA log, regularly by cron
+
+* getFPGAIP.sh: 
 
 ===Schedule by cron===
 
@@ -113,7 +119,7 @@ The latest DAQ configurations listed below are compiled in ''burstt-log/LastDAQ-
 
 ===FPGA bitcode===
 
-when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log ''fpga/config-fpga[IP].log'', which is regularly uploaded to the monitor server:
+when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log ''fpga/config-$HOSTNAME-fpga[IP].log'', which is regularly uploaded to the monitor server:
 * time | FPGA# | bitcode (or its alias) | beamforming matrix file (if any) | successful?
 * time
 * bitcode or its alias
@@ -126,7 +132,7 @@ when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_
 * beamforming matrix if there's any, e.g., 16-bit bitcode does not use BFM.
 
 The BFM log is kept separately from bitcode log because it is more frequently changed.
-* fpga/bfm-fpga[IP].log
+* fpga/bfm-$HOSTNAME-fpga[IP].log
 
 For example:
 <pre>
@@ -137,7 +143,7 @@ For example:
 ===2nd Beamforming matrix to ring buffer===
 
 when using write_2nd_matrix_64_log.py to write 2nd BFM to ring buffer (#0 or #1), an entry will be appended to a log at 
- bfm2/bfm2-[HOSTNAME]-ring[ring ID].log'', 
+ bfm2/bfm2-$HOSTNAME-ring[ring ID].log'', 
 and an ''npz'' file will be saved to 
  ~/burstt-log/bfm2/bfm2-$HOSTNAME-ring[ring id]-[nRow]row-s[separation in m]-b[beam0 offset]-m[FPGA mask in {0,1}]-d[FPGA delays in ns separated by _].npz
 
@@ -268,6 +274,13 @@ The logs are regularly uploaded to central monitor server, which collects all lo
 ** take 16-bit spectra through embedded Linux of FPGA (zcu216_accum_spec16inp.py), regularly or immediately after trigger?
 
 ==Utility Scripts==
+===Reset FPGA counters===
+''resetFPGACounters.py'': 
+```
+python resetFPGACounters.py [station name] [cmd]
+```
+*station name: for selecting FPGA IPs. currently available: {'fushan', 'nantou'}
+*cmd :  4 = reset counter,   6=4+2 = reset counter and network interface, which is useful when data rate is lower than expected.
 ===Current DAQ status: daqStatus.sh===
 * list mounted disks (''df -lh'')
 * check if ''sock2shmd'' and ''bursttd*'' daemons are running (''ps aux | grep '')
