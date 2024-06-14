@@ -3,17 +3,29 @@ Localization goal:
 * <1" angular resolution: >100 km baseline at 600 MHz.
 ** <1" angular accuracy: requires ~0.1 ns timing accuracy at 100 km baseline
 
-==Estimation using beams==
 
-convert (altitude, azimuth) to (RA, DEC)
+* Allen deviation (fractional timing uncertainty) vs time span
+** Does it achieve O(0.1 ns)?
+** characterize sources of clock error: model and fitting
+
+==Estimation using beams==
+providing ~few degree resolution.
+
+convert (altitude, azimuth) to (RA, DEC). see [https://github.com/IAA-BURSTT/document/wiki/Pulsar-identification Pulsar identification]
 
 bonsai returns highest SNR vs beams
 ** select the beam with the highest SNR
 ** interpolation the 2D distribution
 
-== VLBI ==
 
-===Clock Synchronization===
+==Synchronization==
+Uncertainty needs to be estimated. 
+
+===Between stations (clock synchronization)===
+* Two identical modules collocated at main station: passed (by KY)
+** cross check between PPP method, Sun cal., and time interval counter. 
+* GPS clocks at different stations (FUS & LTN)
+** record raw voltage data for minutes. brute-force cross-correlation to extract time difference
 
 *GNSS raw data > converted to RINEX format > PPP service (NRCan)
 **
@@ -21,16 +33,57 @@ bonsai returns highest SNR vs beams
 * calibration with celestial sources, e.g., Sun, Cyg A, etc.
 ** How often ?  (CHIME: ~1000s)
 
-* collocated GPS clocks: passed (by KY)
-* GPS clocks at different stations
 
-* Allen deviation (fractional timing uncertainty) vs time span
-** Does it achieve O(0.1 ns)?
-** characterize sources of clock error
-
-===Baseband data===
+===Between FPGAs===
+10 MHz and 1 PPS reference signals for short and intermediate time scales
+* How well and how long the clock frequency can be locked?
 
 
+===Between FPGA inputs===
+* Instrumental delays: how much variation over time?
+* In-situ calibration: cross-correlation between antennas
+** How much is the uncertainty when using the Sun as calibrating source?
+** KY: 
+** roughly constant over several days (SH, tested at Nantou)
+** with injected sine waves (by Hiroto)
+
+===Between samples in each input===
+* MTS: use 1PPS signal
+* tested with injected sine waves (SH, 2023/05)
+
+
+== Pipeline ==
+===GNSS data===
+# raw data saved in RTK module > uploading to FTP server (NTOU) > converted to RINEX format
+# download to monitoring server
+# upload to PPP service (NRCan), get relative clock drift
+# apply clock correction
+
+===Astro source calibration===
+automatic scripts for
+# Take beamformed baseband data on radio point sources in transit of particular beam
+#* forecast and schedule
+# Cross-correlation
+# Apply clock correction. priority?
+
+== VLBI ==
+
+=== Ionospheric correction ===
+(SK)
+
+total electron contents (TEC), required accuracy ~1 TEC.
+
+inhomogeneity of TECs between stations. Need accurate model: 
+* e.g., product from CWA
+* GNSS base station network in Taiwan
+* from our own GNSS receivers
+
+
+* direction > slant angle > TEC
+
+=== Calibrate station absolute position ===
+
+using celestial point sources ?
 
 ==References==
 ===CHIME/FRB Outriggers===
