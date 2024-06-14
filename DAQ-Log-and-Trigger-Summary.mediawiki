@@ -62,7 +62,7 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 
 * uploadDAQLog.sh: for uploading station config and FPGA log, regularly by cron
 
-* getFPGAIP.sh: 
+* getFPGAIPs.sh: generate list of FPGA IPs and write to ''burstt-log/fpga/LastFPGAList.txt''. It first gets IPs connected to dnsmasq server, identify them as FPGA IPs after excluding those with IP less than minimum IP (< 192.168.40.100).
 
 ===Schedule by cron===
 
@@ -119,7 +119,7 @@ The latest DAQ configurations listed below are compiled in ''burstt-log/LastDAQ-
 
 ===FPGA bitcode===
 
-when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log ''fpga/config-$HOSTNAME-fpga[IP].log'', which is regularly uploaded to the monitor server:
+when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_config_log.py'', so it's naturally better to be inline. It appends one entry to log ''fpga/config-fpga[IP].log'', which is regularly uploaded to the monitor server:
 * time | FPGA# | bitcode (or its alias) | beamforming matrix file (if any) | successful?
 * time
 * bitcode or its alias
@@ -132,7 +132,7 @@ when FPGA bitcode is loaded (FPGA config summary), ''./python_zcu216zcu216_100g_
 * beamforming matrix if there's any, e.g., 16-bit bitcode does not use BFM.
 
 The BFM log is kept separately from bitcode log because it is more frequently changed.
-* fpga/bfm-$HOSTNAME-fpga[IP].log
+* fpga/bfm-fpga[IP].log
 
 For example:
 <pre>
