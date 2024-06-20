@@ -66,6 +66,10 @@ automatic scripts for
 # Cross-correlation
 # Apply clock correction. priority?
 
+=== Precise Point Positionint (PPP) ===
+The Canadian Geodetic Survey (CGS) of Natural Resources Canada (NRCan) updated the Canadian Spatial Reference System Precise Point Positioning (CSRS-PPP) service to vers
+[https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ppp-info.php?locale=en  NRCan CSRS-PPP service]
+
 == VLBI ==
 
 === Ionospheric correction ===
