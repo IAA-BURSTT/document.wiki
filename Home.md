@@ -13,3 +13,11 @@ Welcome to the document wiki!
 [Prototype SDR Testing Archive](https://github.com/IAA-BURSTT/document/wiki/Testing-Archive)
 
 ***
+# Data Acquisition
+
+[[How to Configure ZCU216 FPGA]]
+
+[[How to Set up Data Acquisition]]
+
+[[DAQ Log and Trigger Summary]]
+*** 
