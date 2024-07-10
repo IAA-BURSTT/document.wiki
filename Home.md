@@ -20,4 +20,6 @@ Welcome to the document wiki!
 [[How to Set up Data Acquisition]]
 
 [[DAQ Log and Trigger Summary]]
+
+[[Notes on server and FPGA configuration]]
 *** 
