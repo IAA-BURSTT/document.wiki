@@ -1,0 +1,44 @@
+This is my notes on the offline analysis of the GNSS receiver data. Feel free to contact me if you have any questions. -- Kai-Yang (Kyle) Lin (2024/Jul/11)
+
+## Hardware
+We use the PMG3T, a custom-designed unit, from [PMGNSS](http://pmgnss.ddns.net/). The core module is a [Septentrio Mosaic-T](https://www.septentrio.com/en/products/gps/gnss-receiver-modules/mosaic-t). The unit supports locking to an external 10MHz reference clock. Hence the receiver time solution from the GNSS measurements can be interpreted as the error of the reference signal. The operation modes include precise-point positioning (PPP) with a single unit or differential solutions between rover units and the base unit. 
+
+There are many materials on the position-velocity-time (PVT) solution from GNSS signals. Here is a comprehensive document on [PVT](https://gnss-sdr.org/docs/sp-blocks/pvt/) from the open-source [GNSS-SDR project](https://gnss-sdr.org/).
+
+## SBF conversion
+The raw measurement is in Septentrio's proprietary binary format (SBF), which we can download from the PMG3T unit. After obtaining the raw data, it is useful to convert the data to other common formats, such as RINEX (Receiver INdependent EXchange) format, for post-processing. Here we will use Septnetrio's [RxTools](https://www.septentrio.com/en/products/gps-gnss-receiver-software/rxtools). After registration (free), you can download the installation file and the manual. It can be installed in Windows or Linux both. We have tested it on Ubuntu 20.04 and Rocky Linux 8.6.
+
+After installation, we will use the 'sbf2rin' tool to convert the data:
+> sbf2rin -f <input_sbf> -nPO
+
+For example, using a binary file, ASIAATB01_2024-192.txt, from 2024/Jul/10 (day 192), we will obtain two output files: SEPT1910.24O and SEPT1910.24P. The 'O' file stands for the observation data, while the 'P' file stands for mixed navigation data of multiple constellations. The '-n' option in the command controls which type of output files will be saved (i.e. -nPO for 'O' and 'P' files). 
+
+![image](https://github.com/IAA-BURSTT/document/assets/28125085/b0641b97-f41e-4b82-bba0-3d3618cca1ed)
+
+
+## PPP solution
+We have yet to test the precision of the PMG3T's own PPP timing solutions. The method that I am using now is uploading the RINEX data to Natural Resources Canada (NRCan) [online PPP service](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ppp.php?locale=en)to obtain the solution. You will also need to register and sign in to use the service. 
+
+We need to upload the observation RINEX file ('O' file). Note that RINEX are plain ASCII files and take a lot of bandwidth. For example, the SEPT1910.24O from the example above is about 450MB in size. Fortunately, the online service accepts zipped files (or other compressed formats). The zipped version is about 120MB in size. After uploading and submitting the job, the result is emailed back to the registered account after a short period (can be as fast as a few minutes). 
+
+![image](https://github.com/IAA-BURSTT/document/assets/28125085/a8a85eb3-fc11-49d6-b2ab-e2c8c44b3f6e)
+
+The .clk file is the timing solution we are looking for. However, the summary PDF file and other results may be of use a some points.
+
+## Getting the Total Electron Content (TEC)
+I arbitrarily picked a tool [GNSS-TEC](https://github.com/gnss-lab/gnss-tec) to derive TEC from the RINEX observation file. However, the tool is a bit out-of-date and supports only up to RINEX 3.03 out-of-the-box. I had to manually edit the installed python scripts (__init__.py, rinex.py, nav.py) under ~/miniconda3/lib/python-3.9/site-packages/gnss-tec/ to include the default RINEX 3.04 converted by the sbf2rin program. We can optionally change the output RINEX version from sbf2rin though. An example script 'get_tec.py' can be found in the Google Drive link below.
+
+## Getting the AZ/EL tracks of the satellites
+There are probably many ways to do this, too. Here I use another tool [RTKlib](https://www.rtklib.com/rtklib.htm), which can be installed in Ubuntu easily by the following command:
+> sudo apt install rtklib rtklib-qt rtklib-doc
+
+After installing the package, I used the program 'rtkplot_qt' to display the RINEX file and manually saved the AZ/EL tracks.
+![image](https://github.com/IAA-BURSTT/document/assets/28125085/5bb75ffd-c298-434c-af9f-ac3ae82a0811)
+
+I use the scripts 'extract_tec_azel.py' and 'map_tec.py' to combine and visualize the TEC as a function of time and AZ/EL (an example of each is shown below).
+
+![image](https://github.com/IAA-BURSTT/document/assets/28125085/af1df334-0631-4aed-817b-9abb76c5da66)
+![image](https://github.com/IAA-BURSTT/document/assets/28125085/b36b0cc3-0b41-43e0-b408-521fa97fc342)
+
+
+The example data, the scripts and the results can be found in this [Google Drive folder](https://drive.google.com/drive/folders/1BQT3b-oZEq53i12gGpEmnakWXJfyqY6j?usp=sharing).
