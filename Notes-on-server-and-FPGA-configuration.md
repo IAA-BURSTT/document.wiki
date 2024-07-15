@@ -23,6 +23,7 @@ In Fushan, 'burstt9' is acting as the DHCP server, while 'burstt1', 'burstt2', '
 
 In Nantou, 'burstt5' is the only server and therefore serves the DHCP.
 
+In IAA, 'burstt8' is currently acting as the DHCP server.
 
 ***
 
@@ -39,7 +40,48 @@ Choose 'Edit a connection' and modify each interface. Besides the <IPv4> IP sett
 
 <img width="664" alt="image" src="https://github.com/user-attachments/assets/fe081567-70f5-41a2-82a9-7b558aa6e090">
 
+Some notes on the Server 100G NIC IP (dest_IP). For bf64 and bf256, the spectrum is split up into several packets and each packet will go to a different dest_IP. Their packet_dest_IP = dest_IP0 + packet_order, where dest_IP0 is given by our fpga_config. Internally, the last 2 bits (for bf64) or 3 bits (for bf256) of the dest_IP0 is masked. So a .5 or .6 IP0 is equivalent to .4 in bf64. Similarly, a .15 IP0 is equivalent to .8 in the bf256 case. Then packet_order is added onto this masked IP0 for the actual destination IP. 
+
+Consider two servers on the same 100G switch, both working in the bf64 mode. If we set the IP of server1 as .40 .41 and set .42 .43 for server2, then for the fpga_configs, we would set IP0 to .40 for server1. However, if we set IP0 to .42 for FPGAs intended for server2, their packets will actually still go to server1 (.40 and .41). To avoid this conflict, we need to set the IP of server2 to .44 .45 instead (at least +4 from server1), and the IP0 to .44. This is reflected in the dest_IP table in the summary diagram at the beginning of this page.
+
+A second note is that we commonly reserve .8 to .23 for FPGA local_IPs (up to 16 FPGAs). Therefore any IPs above this range can be chosen for the server NIC IP. For example, burstt14 is on a separate 100G switch, so it can use the following IPs (for bf64):
+> ens2f0np0  10.17.16.24
+
+> ens4f0np0  10.17.16.25
+
+> ens2f1np1  10.17.16.28
+
+> ens4f1np1  10.17.16.29
+
 
 ***
 
 ## Configuring the FPGAs through Python (rfsoc)
+Any server on the 'control switch' can act as the control server for the FPGAs. To do so, the server should have the CASPER RFSOC python module installed. Also, it should contain the bitcode library for our FPGA. In outrigger station with a single server, it will naturally be the control server (e.g. burstt5 in Nantou). For sites with multiple servers, it is commonly the same server that serves the DHCP (dnsmasq). In IAA, this is burstt8. In Fushan, this is burstt9. However, other servers can install these module and library to control the FPGAs.
+
+To activate the python environment where the module is installed, type the following in a terminal:
+> rfsoc
+
+This will activate the (rfsoc) environment and change to the /data/rfsoc/python_zcu216/ directory. The bitcode library can be found under /data/rfsoc/. 
+
+### fpga_configs/
+The fpga_configs/ subfolder in the working directory (i.e. /data/rfsoc/python_zcu216/fpga_configs/) contains config files for various sites and configurations. In each config file, there are two sections. The [board] section is the specific setting of IPs and should be different for each FPGA board. The MAC address in this section is an arbitrary setting we give to the 100G interface on the FPGA (corresponding to the local_IP). Therefore, we conventionally just copy the IPv4 value and write them in HEX as the MAC. This MAC address is not critical because there is no return traffic to the FPGA on the 100G interface.
+
+The [common] section is the same for all FPGA boards, under the same operation mode (i.e. 16bit, bf16, bf64 or bf256). Each mode will have a different bitcode as well as some other different settings. It is in general OK to copy the [common] section of the same mode and edit just the [board] section when creating a new fpga config file.
+
+An important part of the [common] section (besides choosing the bitcode, i.e. the fpgfile) is specifying the ARP table. This will be described below.
+
+<img width="1023" alt="image" src="https://github.com/user-attachments/assets/4129fc9b-4efb-4b89-a1e9-802bc99e05ac">
+
+
+### config_arp/
+The 100G switch uses the destination MAC address in each UDP packet we send from the FPGA to determine where the packet will be directed. In a normal network condition, the switch will automatically gather the MAC address from connected devices and broadcast it back to the sender so that the correct MAC can be set in the packet header. However, this mechanism for some reason does not work with the FPGA 100G interface. Or else we did not find the right setting. Alternatively, the FPGA supports a static ARP table that translates the dest_IP to dest_MAC.
+
+The ARP table is stored in the YAML config file format under the config_arp/ subfolder. The ARP table we will use is then specified in the fpga_config file. The most important information in the ARP table (YAML file) is thus the server 100G NIC IP and its MAC address. For completeness, we also store the FPGA local_IP and the corresponding MAC address that we arbitrarily assigned (i.e. HEX version of the local_IP) in the ARP table.
+
+<img width="1032" alt="image" src="https://github.com/user-attachments/assets/446f461b-f9ff-440a-8efc-affe551711ba">
+
+
+In addition to the ARP table to be written to the FPGAs, we also need to specify a static MAC on the 100G switch for ports connected to the server NIC.
+
+<img width="1413" alt="image" src="https://github.com/user-attachments/assets/13f9fb6e-1900-420b-bf45-62ac55eedbbd">
