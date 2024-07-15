@@ -392,10 +392,27 @@ disp_header.py show the data header of xxx block, working when bursttd is runnin
 * PPS counter: 
 * packet order: normally it should be {4,5,6,7} for 16-bit data or {2,3,2,3} for 4-bit data. seems only reboot the FPGA can solve by chance
 
-<pre>
+```
  ssh casper@192.168.40.[]
  sudo reboot
+```
 
+Long power cycle (power off for >10 min ) seems working.
+
+
+Possible causes:
+* 10 MHz distribution amplifier with built-in oscillator?  No.
+**  replaced by 2* 2-way splitter. Problem persists
+* bad coaxial cable connection of 10MHz Ref? No.
+** changed coaxial cable. Problem persists
+* program? 
+** FPGA #3 (both 232 & 220) has problem
+*** single FPGA 220 worked normally at lab 
+** synchronized at 1st reload of bitcode after powered on 
+** out of sync after 2nd reload of FPGA bitcode
+
+**
+* [https://www.ti.com/document-viewer/LMK04828/datasheet#applications-snas6059970/SNAS6059970  specs of LMK04828B highest performance clock conditioner  ] : 0.25-2.4 Vpp  10MHz input. There is a 3 dB attenuator on the path, meaning 0.35-3.39 Vpp is acceptable.
 
 
 ===invalid header encountered===
@@ -423,3 +440,4 @@ file: /dev/hugepages/fpga1
 </pre>
 
 This is likely because bursttd is not running.
+
