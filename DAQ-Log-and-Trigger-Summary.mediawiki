@@ -35,7 +35,7 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 * Real-time VLBI: collecting baseband data from all stations to monitoring server and processing.
 * Look up files for offline data analysis
 
-==Modifications==
+==Modifications and Configurations==
 (by SH) 
 
 
@@ -65,6 +65,42 @@ Idea: dedicated logs accessible for all users, as every user will has his/her ow
 * getFPGAIPs.sh: generate list of FPGA IPs and write to ''burstt-log/fpga/LastFPGAList.txt''. It first gets IPs connected to dnsmasq server, identify them as FPGA IPs after excluding those with IP less than minimum IP (< 192.168.40.100).
 
 ===Schedule by cron===
+
+
+===Synchronize server time with local NTP server===
+
+To make sure the timestamp is correct and consistent between stations, the servers should have its time synchronized with NTP time.
+
+Brandywine NFS-220+ GPS clock is used as local NTP server.
+
+Check if the server has designated NTP server and synchronize with it:
+```
+$ timedatectl status
+               Local time: Mon 2024-07-15 12:05:06 CST
+           Universal time: Mon 2024-07-15 04:05:06 UTC
+                 RTC time: Mon 2024-07-15 12:05:06
+                Time zone: Asia/Taipei (CST, +0800)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: yes
+```
+
+If "System clock synchronized: no" or "NTP service: inactive", modify the chrony configuration file:
+ $ sudo vi /etc/chrony.conf 
+
+Replace the NTU server by the LAN IP of GPS clock similar as following (in this example, 192.168.230.220 is the IP, which may differ station by station)
+
+```
+# These servers were defined in the installation:
+#server time.stdtime.gov.tw iburst
+pool 192.168.230.220
+```
+Then restart the chrony daemon and check its status
+ $ sudo systemctl restart chronyd
+ $ sudo systemctl status chronyd
+
+
+
 
 
 ==Station configuration==
