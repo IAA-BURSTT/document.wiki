@@ -320,9 +320,9 @@ $ info_h5.py [h5 file name]
 
 
 use ''show_fpga_window.py'' to plot all windows of a given .vish5 file
- show_fpga_window.py result_short2_4ant.vish5 --aconf FUSHAN6_test.config --flux 5e5 --gant 6.0 --plot
+ show_fpga_window.py result_short2_4ant.vish5 --aconf FUSHAN6_test.config --interp5e5 --gant 6.0 --plot
 
-* --flux: Look up solar flux in Jy at 410 and 610 MHz 
+* --interp: Look up solar flux in Jy at 410 and 610 MHz 
 ** [https://www.sws.bom.gov.au/World_Data_Centre/1/10  https://www.sws.bom.gov.au/World_Data_Centre/1/10] : However, 410 & 610 MHz data became unstable since 2024-03-19 and later unavailable.
 
 
@@ -429,9 +429,12 @@ Alternative script which assign an unique ID (''bfmID'') and create a sub-folder
 ===Loading BFM to FPGA===
 
 (which name depending on server),  
+```
  reload_burstt*.py <bc_type> [options]
-
+```
+```
  ./reload_burstt*.py [] --no-reload -t <type>
+```
 * bitcode type: 16bit, bf16, bf64, 300m for 300-700 MHz
 --no-reload: the script loads FPGA bitcode by default. Use this to avoid that.
 * -t  <type>:  {pos, idt, vis}
