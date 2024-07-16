@@ -366,7 +366,7 @@ echo '/home/ubuntu/rudp16/loop_dump2d.py 3600 -w 120 -n 1 > /data/wsh/run-202403
 ** use Sun transit data to calculate covariance matrix and eigenmodes, 
 
 * generate the calibration eigenmodes using the transit data process the data with the script
- save_eigenmode [file0] [file1] [file2] [file3] --combine  -n [number of packets]
+ save_eigenmode.py [file0] [file1] [file2] [file3] --combine  -n [number of packets]
 e.g.,
 ```
 save_eigenmode.py ./fpga0.20240329120101.bin  ./fpga1.20240329120101.bin ./fpga2.20240329120101.bin ./fpga3.20240329120101.bin  --combine  -n 40000
@@ -377,9 +377,13 @@ where the number of packets (option "-n") can be adjusted for higher SNR.
 
 
 * generate the beamform matrix from the calibration eigenmodes:
+```
  /data/kylin/bin/eigen2bfm_64.py <eigen.h5_file(s)> [options]
+```
 or
+```
  /data/kylin/bin/eigen2bfm_64.py.test <eigen.h5_file(s)> [options]
+```
 
 Note: currently only x (E-W) coordinates are loaded from antenna coordinates and median separation is used for generating BFM. 
 
