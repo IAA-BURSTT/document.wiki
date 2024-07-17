@@ -1,12 +1,9 @@
-Welcome to the document wiki!
+Welcome to the BURSTT public Document wiki page. This place is under construction. Please feel free to contact us if you need any information. And please contribute to help each other.
 
 ***
 
 [[Site Operations]]
 
-***
-
-[[Production Backend Testing]]
 
 ***
 
