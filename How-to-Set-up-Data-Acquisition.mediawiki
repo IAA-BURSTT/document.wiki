@@ -341,15 +341,17 @@ use ''show_fpga_window.py'' to plot all windows of a given .vish5 file
 ```
 
 ===Eigenmode decomposition of covariance matrix===
-calculate eigenmode and save the result 
+
+Complex spectra between antennas are first normalized (different options) and then cross-correlated to generate the covariance matrix (which is Hermitian, e.g. 16 antenna x 16 antenna = 256 components). The covariance matrix is decomposed into eigenmodes and the results are saved:
  save_eigenmode.py [binary data file at Sun transit]  -o [output file].h5
 
 convert eigenmode to beamforming matrix. It assumes the leading mode is dominated by the Sun (not true for bands with strong RFI). It calibrates instrumental delay at Sun transit when geometric delay equals 0. 
 bad antenna input #2, 6, 7 are flagged and excluded:
  eigen2bfm_16.py [eigenmode file].h5 --coeff --flag '2 6 7'
 which generates 3 output files 
-* identity matrix (idt)
-* positive part of matrix (pos)
+* identity matrix (idt): only normalization factor and instrumental delay of each antenna, without beamforming (i.e., no cross-correlation term).
+* positive part of matrix (pos): beamforming matrix with normalization factor and instrumental delay for each antenna, as well as the geometric delay for each beam.
+* (vis): for saving visibility data (cross-correlation)
 
 ==Beamforming Test==
 
@@ -369,11 +371,11 @@ echo '/home/ubuntu/rudp16/loop_dump2d.py 3600 -w 120 -n 1 > /data/wsh/run-202403
  save_eigenmode.py [file0] [file1] [file2] [file3] --combine  -n [number of packets]
 e.g.,
 ```
-save_eigenmode.py ./fpga0.20240329120101.bin  ./fpga1.20240329120101.bin ./fpga2.20240329120101.bin ./fpga3.20240329120101.bin  --combine  -n 40000
+save_eigenmode.py ./fpga0.20240329120101.bin  ./fpga1.20240329120101.bin ./fpga2.20240329120101.bin ./fpga3.20240329120101.bin  --combine  -n 40000 --site longtien
 ```
 where the number of packets (option "-n") can be adjusted for higher SNR.
 *  --flag 'a1 a2 ...' to exclude some antennas by providing a list of antenna id's in a quoted string
-
+* --site : currently only 'fushan6' (array spacing: x = 1.0 m, y = 0.5 m) and 'longtien' (array spacing: x = 1.0 m, y = 2.0 m) are available
 
 
 * generate the beamform matrix from the calibration eigenmodes:
