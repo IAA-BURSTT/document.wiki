@@ -25,6 +25,11 @@ We need to upload the observation RINEX file ('O' file). Note that RINEX are pla
 
 The .clk file is the timing solution we are looking for. However, the summary PDF file and other results may be of use a some points.
 
+The slides below summarize a test of the PPP solution to other timing measurement methods:
+<img width="1151" alt="image" src="https://github.com/user-attachments/assets/edc62b2a-9133-4d36-96da-2e15b835b077">
+<img width="1150" alt="image" src="https://github.com/user-attachments/assets/fbfcd049-c735-4263-a6ca-9d29d41ccc20">
+
+
 ## Getting the Total Electron Content (TEC)
 I arbitrarily picked a tool [GNSS-TEC](https://github.com/gnss-lab/gnss-tec) to derive TEC from the RINEX observation file. However, the tool is a bit out-of-date and supports only up to RINEX 3.03 out-of-the-box. I had to manually edit the installed python scripts (__init__.py, rinex.py, nav.py) under ~/miniconda3/lib/python-3.9/site-packages/gnss-tec/ to include the default RINEX 3.04 converted by the sbf2rin program. We can optionally change the output RINEX version from sbf2rin though. An example script 'get_tec.py' can be found in the Google Drive link below.
 
