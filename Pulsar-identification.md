@@ -2,18 +2,10 @@
 
 This is one of the bonsai pipelines for identifying known pulsars from bonsai’s trigger.
 
-## Method
+## Beam pattern (bf64, 16x4 array)
 
-1. Read BFM and bonsai results
-    1. from BFM: beam0, 2D information (elevation of each row), beam size
-    2. from bonsai results: trigger time, beamID, DM
-    3. misalignment angle
-2. Derive the distribution of beam
-    1. BFM, misalignment angle
-3. Calculate RA, Dec
-    1. Necessary information: beam distributions, trigger time, beamID
-4. Match with ATNF pulsar catalogue
-    1. Necessary information: RA, Dec, DM
+
+![beam64_rot-3_b-6](https://github.com/user-attachments/assets/fe3a53df-b84a-49c6-9182-cf596ee8db49)
 
 
 **Codes WIP**
