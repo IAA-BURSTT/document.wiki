@@ -311,12 +311,19 @@ The logs are regularly uploaded to central monitor server, which collects all lo
 
 ==Utility Scripts==
 ===Reset FPGA counters===
-''resetFPGACounters.py'': 
+''resetFPGACounters.py'': an automatic script to replace and modified from ''config_arp/zcu_newcontrol.py'' which needs to be manually run under interactive Python.
 ```
 python resetFPGACounters.py [station name] [cmd]
 ```
-*station name: for selecting FPGA IPs. currently available: {'fushan', 'nantou'}
+
+ resetFPGACounter.py <station code> <cmd>
+* station code: for selecting FPGA IPs. currently available: 3 uppercase letters, e.g. 'FUS', 'LTN'
 *cmd :  4 = reset counter,   6=4+2 = reset counter and network interface, which is useful when data rate is lower than expected.
+e.g. 
+```
+python resetFPGACounters.py LTN 4
+```
+
 ===Current DAQ status: daqStatus.sh===
 * list mounted disks (''df -lh'')
 * check if ''sock2shmd'' and ''bursttd*'' daemons are running (''ps aux | grep '')
