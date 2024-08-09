@@ -325,12 +325,18 @@ python resetFPGACounters.py LTN 4
 ```
 
 ===Current DAQ status: daqStatus.sh===
-* list mounted disks (''df -lh'')
-* check if ''sock2shmd'' and ''bursttd*'' daemons are running (''ps aux | grep '')
-* Check if FPGAs are synchronized by displaying the data header(''disp_header.py /dev/hugepages/{fpga or ring}*'')
-** By default, bf64 (ring*). specify ''16ch'' for ''fpga*''
- ./daqStatus.sh {bf64,16ch}
+```
+$ daqStatus.sh <mode>
+```
+* Mode: options are, {bf64, 16ch}, By default, bf64 (/dev/hugepges/ring*). specify ''16ch'' for ''/dev/hugepges/fpga*''
 
+The script contains the following check:
+* list mounted disks (''df -lh'') starting with ''/burstt'',   e.g., for finding those mounted at ''/burstt5/disk{1..8}'' 
+* check if ''sock2shmd'' and ''bursttd*'' daemons are running (''ps aux | grep '')
+* Check if FPGAs are synchronized by calling the script ''/data/kylin/bin/disp_header.py'', which displays the packet header: 
+``` 
+python /data/kylin/bin/disp_header.py --meta 128 /dev/hugepages/${BufferName}?
+```
 ===Stop DAQ: stopDAQ.sh===
 * terminate ''bursttd*'' processes by ''sendsocket -cmd 1''
 
