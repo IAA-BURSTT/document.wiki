@@ -542,6 +542,16 @@ See [[https://github.com/IAA-BURSTT/document/wiki/Bonsai-pulse-searching Real-ti
 see [https://github.com/IAA-BURSTT/document/wiki/DAQ-Log-and-Trigger-Summary DAQ Log and Trigger Summary]
 
 ==Details==
+
+===Timestamp of RUDP Packet===
+
+Timestamp are converted from packet header: (one can check it with disp_header.py)
+ timestamp in second = Unix time when the + 2.56 micro-seconds * FPGA clock counter + 2 seconds
+
+* the 2 second offset comes from two PPS 
+
+This is used to calculate trigger timestamp.
+
 ===show_fpga_window.py===
 calibrate with known celestial radio sources (default: Sun)
 
