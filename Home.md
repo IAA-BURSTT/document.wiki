@@ -19,6 +19,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 [[DAQ Log and Trigger Summary]]
 
 [[Notes on server and FPGA configuration]]
+
+[[Beamform and calibration procedures]]
 *** 
 # GNSS Related
 
