@@ -85,3 +85,47 @@ The ARP table is stored in the YAML config file format under the config_arp/ sub
 In addition to the ARP table to be written to the FPGAs, we also need to specify a static MAC on the 100G switch for ports connected to the server NIC.
 
 <img width="1413" alt="image" src="https://github.com/user-attachments/assets/13f9fb6e-1900-420b-bf45-62ac55eedbbd">
+
+## Example of configuring 4 FPGA for burstt6
+In the B3 server room, we have 20 FPGAs and several servers. The roles of the servers are:
+* DHCP (dnsmasq) server: burstt8
+* rfsoc server: burstt8
+* beamforming (rudp) server: burstt6 (in this example)
+
+### Edit ARP table
+First, we need to find out the 100G NIC's IP and MAC addresses from burstt6. They are
+* ens2f0np0 = 10.17.16.26  88:e9:a4:97:ba:56
+* ens2f1np1 = 10.17.16.34  88:e9:a4:97:ba:57
+* ens4f0np0 = 10.17.16.27  88:e9:a4:97:ba:2e
+* ens4f0np0 = 10.17.16.35  88:e9:a4:97:ba:2f
+
+Second, we can edit the ARP table on the DHCP server at burstt8:~/rfsoc/python_zcu216/config_arp/config.yaml.SW.14APR24
+<img width="753" alt="image" src="https://github.com/user-attachments/assets/e24ca970-bd5f-4830-a925-57640bf521ef">
+
+The filename is arbitrary but the correct name should be used in the FPGA config file later.
+
+### Edit the FPGA configs
+In the ARP table above, we have already assigned the localip and mac address for the FPGAs (in the f-engine section). We now need to edit the FPGA configs (at burstt8:~/rfsoc/python_zcu216/fpga_configs/b3sw256/fpga10?_bf16.config). The [common] section is the same for all 4 files. The [board] section is different for each file and is listed here:
+
+<img width="707" alt="image" src="https://github.com/user-attachments/assets/05ae96d5-8973-4127-8bbb-777551cf3ace">
+
+In fact, a new version of script (zcu216_100g_config2_log.py) has two modes of loading the FPGA configs. The first mode is the same as the original one, where we use '-c <fpga_config_file>'. The <fpga_config_file> should contain all the settings. The second mode can accept two config files with '-c <board_config>' and '-C <common_config>'. Here '-c' (lower case) takes the config file with only the board section while '-C' (capital) takes the config file with only the common section. With this separation, it would be easier to maintain the common section.
+
+### Reloading the bitcode
+Start two consoles and enter the (rfsoc) environment from both. 
+
+In the first console (in burstt8:~/rfsoc/python_zcu216/), there is a script: reload_burstt10.py. Execute this file and supply 'bf16' as the mandatory argument. This is because the FPGAs are now connected to the NICs without going through the SW. So both packets should be sent to the same dest_ip. This is what the 'bf16' bitcode does.
+> ./reload_burstt10.py bf16
+
+Alternatively, there is also a more general 'reload_fpga.py' script that can reload an arbitrary list of FPGAs with selected configs. Please feel free to explore it.
+
+In the second console, go to the config_arp subfolder and start the interactive python:
+```
+cd config_arp
+python -i zcu_newcontrol.py
+> f6 = connect(['100','101','102','103'])
+> resetepoch(f6)
+> fpgaIO('r', f6, 'clk_frequency', show_key=True)
+> fpgaIO('r', f6, 'epoch_second')
+```
+The 'resetepoch' is necessary to align the packet counters. The other two 'fpgaIO' commands are utility to check whether things are working properly.
