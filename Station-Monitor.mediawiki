@@ -1,0 +1,28 @@
+
+See [https://github.com/IAA-BURSTT/document/wiki/DAQ-Log-and-Trigger-Summary#user-content-Station_configuration Wiki: Station Configuration] for station code
+==Weather==
+Central Weather Association (CWB) weather stations near BURSTT sites:
+*Fushan  [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0AH9 CWA 福山植物園 測站]
+*Longtien, Nantou 
+**[https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C2I09 CWA 鳳凰 測站]
+**[https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=U2HA4 CWA 臺大內茅埔 測站]
+*Green Island [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0S73 CWA 綠島 測站]
+*Cape Fuguei:
+** [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C2A92 CWA 富貴角 測站]
+** [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0AI2 CWA 白沙灣 測站]
+
+==Data Acquisition Monitor==
+* [https://pre.tir.tw/085/ https://pre.tir.tw/085/] main page with all info
+* for individual stations:
+** [https://pre.tir.tw/085/FUS https://pre.tir.tw/085/FUS]  Fushan
+** [https://pre.tir.tw/085/LTN https://pre.tir.tw/085/LTN]  Nantou (Longtien)
+** [https://pre.tir.tw/085/GRN https://pre.tir.tw/085/GRN]  Green Island (to be updated)
+*  [https://pre.tir.tw/085/trigger https://pre.tir.tw/085/trigger]  for latest N triggers: bonsai output, source ID, waterfall plots  (under construction)
+
+==Housekeeping Monitor==
+[https://felis.asiaa.sinica.edu.tw:3000/  https://felis.asiaa.sinica.edu.tw:3000/] (ASIAA internal only)
+
+
+==GNSS Monitor==
+[http://140.121.130.224/ http://140.121.130.224/  海大監測網] by NTOU.  
+* module name: ASIAAT*    recorded by PM3T GNSS RTK modules, 
