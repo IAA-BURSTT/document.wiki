@@ -1,6 +1,7 @@
 
 
 ==Weather==
+===Realtime observation===
 Central Weather Association (CWA) weather stations near BURSTT sites:
 *Fushan  [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0AH9 CWA 福山植物園 測站]
 *Longtien, Nantou 
@@ -10,7 +11,10 @@ Central Weather Association (CWA) weather stations near BURSTT sites:
 *Cape Fuguei:
 ** [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C2A92 CWA 富貴角 測站]
 ** [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0AI2 CWA 白沙灣 測站]
-
+===Archival data===
+* [https://opendata.cwa.gov.tw/index CWA open data]
+* TFRI 林試所 for Fushan: [https://metacat.tfri.gov.tw/tfri https://metacat.tfri.gov.tw/tfri]
+** [https://metacat.tfri.gov.tw/tfri/view/TFRIWMT.16.18 Hapen weather station data 2001-2023]
 ==Data Acquisition Monitor==
 See [https://github.com/IAA-BURSTT/document/wiki/DAQ-Log-and-Trigger-Summary#user-content-Station_configuration Wiki: Station Configuration] for station code
 
