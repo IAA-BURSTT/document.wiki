@@ -1,7 +1,7 @@
 
-See [https://github.com/IAA-BURSTT/document/wiki/DAQ-Log-and-Trigger-Summary#user-content-Station_configuration Wiki: Station Configuration] for station code
+
 ==Weather==
-Central Weather Association (CWB) weather stations near BURSTT sites:
+Central Weather Association (CWA) weather stations near BURSTT sites:
 *Fushan  [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0AH9 CWA 福山植物園 測站]
 *Longtien, Nantou 
 **[https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C2I09 CWA 鳳凰 測站]
@@ -12,6 +12,8 @@ Central Weather Association (CWB) weather stations near BURSTT sites:
 ** [https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0AI2 CWA 白沙灣 測站]
 
 ==Data Acquisition Monitor==
+See [https://github.com/IAA-BURSTT/document/wiki/DAQ-Log-and-Trigger-Summary#user-content-Station_configuration Wiki: Station Configuration] for station code
+
 * [https://pre.tir.tw/085/ https://pre.tir.tw/085/] main page with all info
 * for individual stations:
 ** [https://pre.tir.tw/085/FUS https://pre.tir.tw/085/FUS]  Fushan
