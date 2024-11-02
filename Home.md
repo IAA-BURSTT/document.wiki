@@ -21,6 +21,9 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 [[Notes on server and FPGA configuration]]
 
 [[Beamform and calibration procedures]]
+
+[[Fushan - start procedure after shutdown]]
+
 *** 
 # GNSS Related
 
