@@ -98,11 +98,13 @@ VNC Viewer software is also available for Windows.
 ===Ring buffer (hugepages)===
 
 Ring buffer in memory of server, minimum 2 blocks for writing one block to disk and receiving data from FPGA at the other block at the same time. currently there are 60 blocks in ring buffer.
-This is for buffering the baseband data, with two different options:
- /dev/hugepages/fpga{0,1,2,3}   # for each FPGA;
+The ring buffers are created when running ''bursttd*'' program for buffering the baseband data, with two different options:
+ /dev/hugepages/fpga{0,1,2,3}   # for each FPGA;  bursttd16
 or
- /dev/hugepages/ring{0,1}   # for beamforming with > 4 FPGA; ring0 for 400-600 MHz,  ring 1 for 600-800 MHz
-each one is 64GB.
+ /dev/hugepages/ring{0,1}   # for beamforming with > 4 FPGA; frequency band is divided into two, the lower one to ring0 while the upper half to ring1. 
+* For 64-antenna station, ring0 for lower 200 MHz band (400-600 MHz, or 300-700 MHz), and ring1 for the upper 200 MHz (600-800 MHz, or 500-700 MHz)
+* For 256-antenna, frequency band are divided into 4 servers first, and further divided into 2 ring buffers at each server.
+each one is 64GB.  bursttd64 or bursttd256
 * The number of blocks depends on how long we'd like to capture the dispersed pulse, i.e., max DM.
 
 
