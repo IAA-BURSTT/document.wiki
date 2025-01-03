@@ -18,16 +18,29 @@ Again, burstt2 is the main FPGA control server at the moment. The following FPGA
 
 223 224 222 229 252 250 244 247 107 105 110 248 111 108 109 104
 
+(corresponding to row01, row02, ..., row16)
+
 (ping 192.168.40.xxx, replace xxx with any of the above numbers, to check if they are reachable)
 
 **Terminal 1 (linux shell):**
+
+[method 1]
 
 Reload all FPGAs. Set the PLL (--setclock) once, after the FPGAs are powered on.
 ```
 rfsoc
 ./reload_fpga.py --bc bf256 -B board_bf256_v2 -b FUS_eigen_241010 --beam0 -7.5 223 224 222 229 252 250 244 247 107 105 110 248 111 108 109 104 --setclock
 ```
-The command above includes loading the bf256 bitcode (fpga_configs/fushan_sw/common_bf256.config), setting the destinations according to 'fpga_configs/fushan_sw/board_bf256_v2', calibrating with 'BFM/FUS_eigen_241010' and applying the 1st beamform with 'beam0=-7.5'.
+The command above includes loading the bf256 bitcode (fpga_configs/fushan_sw/common_bf256.config), setting the destinations according to 'fpga_configs/fushan_sw/board_bf256_v2', calibrating with 'BFM/FUS_eigen_241010' and applying the 1st beamform with 'beam0=-7.5'. The '--setclock' is needed after the FPGAs have been power-cycled.
+
+[method 2]
+
+Reload individual FPGAs (e.g. fpga223):
+```
+rfsoc
+./zcu216_100g_config.py -c fpga_configs/general_test.config 192.168.40.223 --setclock
+```
+The command above loads a generic testing configuration (using 16-bit bitcode) to the given IP (of the FPGA) and sets the clock PLL. Please note that the generic config sets dest_ip=10.17.16.32. The corresponding MAC address (0x88e9a4971b9e) was set in another file 'config_arp/config.yaml.test.241016'. If you plan to receive 100G packets, then the MAC address and the dest_ip should be updated to reflect the actual setup.
 
 **Terminal 2 (python shell):**
 
