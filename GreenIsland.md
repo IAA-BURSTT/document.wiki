@@ -9,7 +9,8 @@
     obs.lat         = +22.6750
     obs.elevation   = 15.0
 
-<img width="373" alt="Screen Shot 2023-09-23 at 2 51 14 PM" src="05a128ed-8cd6-48a1-8eee-4b2e1039ebdd"> <img width="601" alt="Screen Shot 2023-09-23 at 2 52 31 PM" src="5d14306b-3d86-46b8-ab4a-5053cc7f7957">
+<img width="373" alt="05a128ed-8cd6-48a1-8eee-4b2e1039ebdd" src="https://github.com/user-attachments/assets/1f8eedc4-59e6-46a8-88dc-1dc381ce4c8a" /> <img width="601" alt="5d14306b-3d86-46b8-ab4a-5053cc7f7957" src="https://github.com/user-attachments/assets/d7c062e6-5344-4621-991a-e9f1418c423e" />
+
 
 
 # 2-ant Setup
