@@ -3,6 +3,7 @@
 ''check_times/check_times_bf256_target.py'' will generate 3-column text
 
 ```
+ ./check_times_bf256_target.py <NBeam_EW> <NBeam_NS> <beam ID offset in EW> <beam ID offset in NS> <targeted source> <date in YYYYMMDD> --site <station name or code> --angle <user-defined beam angles in N-S>
  ./check_times_bf256_target.py 16 4 -7.5 -1.5 Sun 20250218 --site LTN --angle '-35.67 -1.68 9.45 30.95'
 ```
 ```
@@ -40,7 +41,7 @@ script at /home/ubuntu/shwang/script/
 scheduleObs.py beam  --stn  LTN  --start 20250221_144300 --end  20250221_144400 -c /data/wsh/plan/test-times_Sun_20250220_Longtien_16x4.txt -n 2 --shift 0 --debug
 ```
 
-use ''--debug'' for testing without submitting the jobs
+Please use ''--debug'' for testing without submitting the jobs. You can remove the option after making sure the printout is correct.
 
 
 ```
