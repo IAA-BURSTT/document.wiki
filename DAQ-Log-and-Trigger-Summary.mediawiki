@@ -320,4 +320,4 @@ The logs are regularly uploaded to central monitor server, which collects all lo
 
 
 ==Utility Scripts== 
-see [http://140.121.130.224/ http://140.121.130.224/]
+see [https://github.com/IAA-BURSTT/document/wiki/Utility-Scripts-for-Operation Utility Scripts for Operation]
