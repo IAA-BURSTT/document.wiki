@@ -94,6 +94,27 @@ example of output: [date in ISO format] [Unit time] [FPGA IP 0] [PPS count 0] [c
 2025-02-12T05:00:22.651108+00:00	1739336422.651108	246	2339309	400000000	249	2339309	400000000	220	2339309	400000000	245	2339309	400000000
 
 ```
+=== Check RUDP packets from FPGAs ===
+
+Before starting running ''bursttd*'' to receive data, it is recommended to check if FPGAs send out RUDP packets properly. The script uses ''tcpdump'' to capture 100 packets with a timeout of 5 seconds. It counts how many packets have bad length != 8256 Bytes, and requires >5% to pass.
+* This serves as an alternative of Wireshark, which UI requires many clicks.
+* To-do: automatic pipeline
+
+Example
+```
+$ ./checkFPGAPacket.sh 
+starting tcpdump at NIC [ens2f0np0]} with 5 second timeout...
+starting tcpdump at NIC [ens2f1np1]} with 5 second timeout...
+starting tcpdump at NIC [ens4f0np0]} with 5 second timeout...
+starting tcpdump at NIC [ens4f1np1]} with 5 second timeout...
+
+=== NIC Capture Status ===
+ens2f0np0  PASS (Bad Packets: 0 / 100 = 0%)
+ens2f1np1  PASS (Bad Packets: 0 / 100 = 0%)
+ens4f0np0  Timeout (Bad Packets: 0 / 0 = 100%)
+ens4f1np1  Timeout (Bad Packets: 0 / 0 = 100%)
+```
+
 
 === Get on-chip temperature of FPGAs: getFPGATemp.sh ===
 the server remotely run ``get_temp_rfsoc.py`` on all online FPGAs. 
