@@ -1,0 +1,219 @@
+
+These scripts are used to facilitate operation and monitoring, currently under ''/home/ubuntu/shwang/script''
+
+== FPGA related ==
+=== Get IP list of online FPGAs: getFPGAIPs.sh ===
+get IPs from dnsmasq ''/var/lib/dnsmasq/dnsmasq.leases'' 
+```
+getFPGAIPs.sh
+```
+* the list is saved to ``/home/ubuntu/burstt-log/fpga/LastFPGAList.txt``, used by other scripts for query or operation
+* It has some delay for FPGA FPGA just offline or online.
+
+=== Get FPGA info : getFPGAInfo.py ===
+
+get and print FPGA information (bitcode version by default) from given IPs or from the given list.
+* default list: ``/home/ubuntu/burstt-log/fpga/LastFPGAList.txt``. if any IP is given, the list is ignored.
+* used for Web monitor        
+```
+       python getFPGAInfo.py <FPGA IP 1> <FPGA IP 2> ...  <option>
+```
+            
+* need rfsoc environment for casperfpga.
+* info can be printed using option:
+** -l <FPGA IP list file> : text file listing FPGA IPs with line break
+** -o <log name> : where to print the result, default is on screen
+** -d      # destination IP (100GbE)
+** -s      # FPGA IP (100GbE)
+** -v      # bitcode version (rcp_app)
+** -n      # bitcode nickname (default)
+** -c      # clock frequency
+** -p      # PPS count since last rest
+** -f      # starting frequency channel ID (400 MHz BW)
+
+Example:
+use default FPGA list:
+```
+python /home/ubuntu/shwang/script/getFPGAInfo.py -n -v -c -p -d -s -f
+```
+specifying which FPGAs:
+```
+        python /home/ubuntu/shwang/script/getFPGAInfo.py 192.168.40.249 192.168.40.220 -n -v -c -p
+```
+use other IP list:
+```
+        python /home/ubuntu/shwang/script/getFPGAInfo.py -l /home/ubuntu/burstt-log/fpga/LastFPGAList.txt -n v -c -p
+```
+
+===Reset FPGA counters: resetFPGACounters.py===
+an automatic script to replace and modified from ''config_arp/zcu_newcontrol.py'' which needs to be manually run under interactive Python.
+* rfsoc environment required
+```
+python resetFPGACounters.py [station cide] [cmd]
+```
+* station code (see [https://github.com/IAA-BURSTT/document/wiki/DAQ-Log-and-Trigger-Summary#station-configuration list of station codes]: for selecting FPGA IPs. 3 uppercase letters, e.g. 'FUS', 'LTN'
+*cmd :  
+** 4 = reset counter,   
+** 6 = 4+2 = reset counter and 10GbE network interface of FPGA, which is useful when there are many corrupted UDP packets and the data rate is lower than expected.
+e.g. 
+```
+python resetFPGACounters.py LTN 4
+```
+or
+```
+python resetFPGACounters.py LTN 6
+```
+
+=== Get FPGA clock frequency: checkClockFreq.py ===
+Get the clock frequency and PPS count from list of FPGAs
+* clock frequency should be 400 MHz +- 1 Hz. PPS count of FPGAs should be the same.
+** If not, resetting FPGA counter or FPGA power cycle may be needed.
+* similar to ```getFPGAInfo.py -c```, but this this generates 
+* get FPGA IPs from '~/burstt-log/fpga/LastFPGAList.txt' by default, or use the list given by '-l <list name>'
+```
+python checkClockFreq.py <option>
+```
+
+Option:
+-l <list name>: FPGA IP list
+-o <log name> : where to append the result
+
+example of output: [date in ISO format] [Unit time] [FPGA IP 0] [PPS count 0] [clock freq 0] [FPGA IP 1] [PPS count 1] [clock freq 1]...
+```
+2025-02-12T05:00:22.651108+00:00	1739336422.651108	246	2339309	400000000	249	2339309	400000000	220	2339309	400000000	245	2339309	400000000
+
+```
+
+=== Get on-chip temperature of FPGAs: getFPGATemp.sh ===
+the server remotely run ``get_temp_rfsoc.py`` on all online FPGAs. 
+* return 3 on-chip temperature (temp0_ps_temp, temp1_remote_temp, temp2_pl_temp) in degree Celsius for each FPGA, and record it to log ``/home/ubuntu/burstt-log/fpga/temp-fpga[IP].log``
+
+```
+getFPGATemp.sh
+```
+Example of output:  [date in ISO format] [Unit time] [temp0] [temp1] [temp2]
+```
+2025-02-12T05:11:21+00:00	1739337081	75.943	79.145	82.331
+```
+
+* prerequisites: SSH key authentication from server to casper at FPGA is needed for password-free login
+```
+ssh-copy-id -i [public key] casper@[FPGA IP]
+```
+
+=== Upload files to all online FPGAs: uploadToFPGAs.sh ===
+use scp to upload to casper@[FPGA IPs]:./
+```
+./uploadToFPGAs.sh [file1] [file2] [file3] ...
+```
+
+
+== DAQ-related ==
+=== Get Processes with name: getProcStat.sh ===
+get list of processes containing specified name, with PID and starting time shown. e.g., for ``bursttd``
+```
+getProcStat.sh bursttd
+```
+To search Python process such as 'python beam2disk.py', ''-f'' option should be used for full process name, e.g.,
+```
+getProcStat.sh -f beam2disk
+```
+* add option ``-c`` for counting the number of processes. Useful for listing pulse-searching programs run on multiple cores.
+```
+getProcStat.sh -c -f pulse_search
+```
+=== List all DAQ-related processes: getDAQProcStat.sh ===
+
+* based on getProcStat.sh
+```
+getDAQProcStat.sh
+```
+
+Example of output
+
+```
+STN	LTN
+LogTime	2025-02-12T05:16:01+00:00
+LogServ	burstt5
+Uptime	up 11 weeks, 22 hours, 12 minutes
+
+=== Server Daemon ===
+servers: burstt5
+pulse searching servers: 
+-------------
+Server:	burstt5
+Uptime	up 11 weeks, 22 hours, 11 minutes
+Check time:	2025-02-12T05:15:01+00:00
+PID: [1849816] started at [2025-01-21T10:28:06Z]
+	[/home/ubuntu//rudp64_wrbd_3/sock2shmd]
+PID: [2252424] started at [2025-01-22T07:26:05Z]
+	[./wrbd]
+PID: [1849855] started at [2025-01-21T10:28:06Z]
+	[/home/ubuntu/rudp64_wrbd_3/bursttd64 -nic1 ens2f0np0 -nic2 ens2f1np1 -cpu 0 -ooff 0 -out /burstt5/disk1/data -ring 0 -autostart -block 80 -pn 204800 -sum 400 -ip0 0 -noswitch]
+PID: [1849873] started at [2025-01-21T10:28:06Z]
+	[/home/ubuntu/rudp64_wrbd_3/bursttd64 -nic1 ens4f0np0 -nic2 ens4f1np1 -cpu 32 -ooff 0 -out /burstt5/disk2/data -ring 1 -autostart -block 80 -pn 204800 -sum 400 -ip0 0 -noswitch]
+PID: [612466] started at [2025-02-05T16:57:20Z]
+	[./wshmd]
+PID: [78198] started at [2024-11-26T17:18:22Z]
+	[python /home/ubuntu/rudp64_wrbd_3/intensity_socket_server64.py 0]
+PID: [78263] started at [2024-11-26T17:18:31Z]
+	[python /home/ubuntu/rudp64_wrbd_3/intensity_socket_server64.py 1]
+PID: [3004039] started at [2024-12-17T04:46:34Z]
+	[sudo /opt/python/miniconda3/envs/bursttda/bin/python ./intensity/intensity_ring_buffer64.py 127.0.0.1]
+PID: [3004078] started at [2024-12-17T04:46:38Z]
+	[/opt/python/miniconda3/envs/bursttda/bin/python ./intensity/intensity_ring_buffer64.py 127.0.0.1]
+-------------
+
+===== FPGA bitcode ====
+# board	 | bitcode name	 | clock freq (MHz)	 | PPS count (s)	 | start freq ch
+246	4-bit_bf16_BW400MHz	400000000	2340254	384
+249	4-bit_bf16_BW400MHz	400000000	2340254	384
+220	4-bit_bf16_BW400MHz	400000000	2340254	384
+245	4-bit_bf16_BW400MHz	400000000	2340254	384
+
+===== FPGA config =====
+2024-12-11T04:07:41.446233+00:00	192.168.40.246	/home/ubuntu/rfsoc/model_slx/frb_bf16_x1/outputs/frb_bf16_x1_2024-11-08_1437.fpg	0	10.17.16.9	10.17.16.28
+2024-12-13T03:51:40.700196+00:00	192.168.40.249	/home/ubuntu/rfsoc/model_slx/frb_bf16_x1/outputs/frb_bf16_x1_2024-11-08_1437.fpg	0	10.17.16.8	10.17.16.24
+2024-11-26T16:53:58.190036+00:00	192.168.40.220	/home/ubuntu/rfsoc/model_slx/frb_bf16_x1/outputs/frb_bf16_x1_2024-11-08_1437.fpg	0	10.17.16.11	10.17.16.29
+2024-11-26T16:53:35.341433+00:00	192.168.40.245	/home/ubuntu/rfsoc/model_slx/frb_bf16_x1/outputs/frb_bf16_x1_2024-11-08_1437.fpg	0	10.17.16.10	10.17.16.25
+
+======= 1st BFM at FPGA ========
+2025-01-17T12:36:22.201436+00:00	192.168.40.246	/home/ubuntu/rfsoc/python_zcu216/BFM/LTN-bf16-300MHz-20241112-b-7p5-mask56_57/fpga1.pos.npy	4.713
+2025-01-17T12:36:15.534471+00:00	192.168.40.249	/home/ubuntu/rfsoc/python_zcu216/BFM/LTN-bf16-300MHz-20241112-b-7p5-mask56_57/fpga0.pos.npy	4.674
+2025-01-17T12:36:35.587820+00:00	192.168.40.220	/home/ubuntu/rfsoc/python_zcu216/BFM/LTN-bf16-300MHz-20241112-b-7p5-mask56_57/fpga3.pos.npy	4.754
+2025-01-17T12:36:28.904770+00:00	192.168.40.245	/home/ubuntu/rfsoc/python_zcu216/BFM/LTN-bf16-300MHz-20241112-b-7p5-mask56_57/fpga2.pos.npy	4.685
+
+==== 2nd BFM at ring buffer ====
+2025-02-11T10:12:12.388921+00:00	/home/ubuntu/burstt-log/bfm2/bfm2-burstt5-ring0-4row-s2.0-th-2_9_31_35-m1111-d0.00_-0.15_-0.37_-1.33.npz
+2025-02-11T10:12:16.802684+00:00	/home/ubuntu/burstt-log/bfm2/bfm2-burstt5-ring1-4row-s2.0-th-2_9_31_35-m1111-d0.00_-0.15_-0.37_-1.33.npz
+```
+
+===Current DAQ status: daqStatus.sh===
+```
+$ daqStatus.sh <mode>
+```
+* Mode: options are, {bf64, 16ch}, By default, bf64 (/dev/hugepges/ring*). specify ''16ch'' for ''/dev/hugepges/fpga*''
+
+The script contains the following check:
+* list mounted disks (''df -lh'') starting with ''/burstt'',   e.g., for finding those mounted at ''/burstt5/disk{1..8}'' 
+* check if ''sock2shmd'' and ''bursttd*'' daemons are running (''ps aux | grep '')
+* Check if FPGAs are synchronized by calling the script ''/data/kylin/bin/disp_header.py'', which displays the packet header: 
+``` 
+python /data/kylin/bin/disp_header.py --meta 128 /dev/hugepages/${BufferName}?
+```
+===Stop DAQ: stopDAQ.sh===
+* terminate ''bursttd*'' processes by ''sendsocket -cmd 1''
+
+==Data-related==
+=== List recent triggered data: lstrig (lsTrigData.sh) ===
+This is alias of  ''lsTrigData.sh''. It shows last 5 files by default, 
+```
+ lstrig
+ lstrig <number of files per folder to be shown>
+```
+=== List recent calibration data: lscal (lsCalData.sh) ===
+This is alias of  ''lsTrigData.sh''. It shows last 5 files by default, 
+```
+ lscal
+ lscal <number of files per folder to be shown>
+```
