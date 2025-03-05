@@ -1,7 +1,18 @@
 
 These scripts are used to facilitate operation and monitoring, currently under ''/home/ubuntu/shwang/script''
 
-== FPGA related ==
+== Common Constants, Parameters, Functions==
+* Station-wise constants and parameters are collected into a single file, so that they can be used across different scripts.
+* This makes the utility scripts applicable across different stations and DAQ versions, without duplication.
+* It is encouraged to import the script in your codes to make everything work in unison.
+
+=== Bash script (BURSTTConstant.sh) ===
+* UtilFunction.sh
+
+=== Python3 (BURSTTConstant.py) ===
+* BURSTTUtil.py
+
+== FPGA-Related ==
 === Get IP list of online FPGAs: getFPGAIPs.sh ===
 get IPs from dnsmasq ''/var/lib/dnsmasq/dnsmasq.leases'' 
 ```
@@ -108,7 +119,7 @@ use scp to upload to casper@[FPGA IPs]:./
 ```
 
 
-== DAQ-related ==
+== DAQ-Related ==
 === Get Processes with name: getProcStat.sh ===
 get list of processes containing specified name, with PID and starting time shown. e.g., for ``bursttd``
 ```
@@ -202,7 +213,23 @@ The script contains the following check:
 python /data/kylin/bin/disp_header.py --meta 128 /dev/hugepages/${BufferName}?
 ```
 ===Stop DAQ: stopDAQ.sh===
-* terminate ''bursttd*'' processes by ''sendsocket -cmd 1''
+* Terminate ''bursttd*'' processes by ''sendsocket -cmd 1'', using the rudp version ''${RUDPDir[${ThisServer}]}'' defined in ''BURSTTConstant.sh'' by default.
+** the rudp folder can also be given, in case a different version is running.
+** this also terminates ``sock2shmd``, which may not be desired. ``wshmd`` needs to be manually killed
+* the process status will be checked.
+
+Example:
+```
+$ ./stopDAQ.sh 
+stop DAQ using [/home/ubuntu/rudp64_wrbd_3/sendsocket]
+>>>> Are you sure to stop DAQ program? press [Y] or [y] to continue. <<<<<<n
+Skip
+
+$ ./stopDAQ.sh ~/rudp16/
+stop DAQ using [/home/ubuntu/rudp16//sendsocket]
+>>>> Are you sure to stop DAQ program? press [Y] or [y] to continue. <<<<<<
+
+```
 
 ==Data-related==
 === List recent triggered data: lstrig (lsTrigData.sh) ===
