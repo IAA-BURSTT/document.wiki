@@ -233,6 +233,20 @@ The script contains the following check:
 ``` 
 python /data/kylin/bin/disp_header.py --meta 128 /dev/hugepages/${BufferName}?
 ```
+
+===List scheduled tasks by "at" command: lsat (lsAtJob.sh) ===
+To check the "At" jobs with command matching a keyword,
+```
+$ lsat <keyword>
+```
+e.g., 
+```
+$ lsat beam
+```
+will list tasks such as ''sendsocket -beamid'' and ''streamData.py beam'', and is useful for checking observation schedule.
+
+
+
 ===Stop DAQ: stopDAQ.sh===
 * Terminate ''bursttd*'' processes by ''sendsocket -cmd 1'', using the rudp version ''${RUDPDir[${ThisServer}]}'' defined in ''BURSTTConstant.sh'' by default.
 ** the rudp folder can also be given, in case a different version is running.
@@ -265,3 +279,38 @@ This is alias of  ''lsTrigData.sh''. It shows last 5 files by default,
  lscal
  lscal <number of files per folder to be shown>
 ```
+
+==Log-related==
+===Event summary===
+====Plot 2D map of SNR vs beams: plotBeamSNRs.py====
+It can be used as standalone script or can be imported in other script.
+
+* For standalone usage:
+```
+$ python plotBeamSNRs.py -h
+usage: plotBeamSNRs.py [-h] [--min MIN] [--max MAX] [--zlim minSNR maxSNR] [-o OUT] [-d OUT_DIR] [-s] json_file
+plot 2D map of max SNR of each beam for event summary, from event-*Z.json file for event display
+positional arguments:
+  json_file             event summary JSON file
+options:
+  -h, --help            show this help message and exit
+  --min MIN             min SNR for z limits
+  --max MAX             max SNR for z limits
+  --zlim minSNR maxSNR  Set the min and max SNRs for z limits
+  -o OUT, --out OUT     file name for saving the figure (.png)
+  -d OUT_DIR, --out_dir OUT_DIR
+                        folder name for saving the figure (.png) with default naming rule
+```
+There are two options for saving the figure: either ''--out_dir'' for providing the folder or '--out'' for customized name.
+For display, add ''--show'', e.g.
+```
+python plotBeamSNRs.py  <event JSON file> --show  --out_dir  ./test
+```
+
+* As imported function:
+```
+from plotBeamSNRsimport *
+
+PlotBeamSNRs(json_file, out_name=None, out_dir=None, show=False, SNR_lo=None, SNR_hi=None)
+```
+
