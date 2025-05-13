@@ -1,4 +1,15 @@
-
+== Overview ==
+The script has several features:
+* It can parse the output text file of check_times_bf256_target.py   ( -c  option)
+* Beam switching is scheduled with 1-second resolution (with "at" and "sleep" commands), better than 1-minute one previously ("at" only)
+* Modularized to ensure consistency and easier to maintain
+* BURSTT parameters are wrapped into classes in single file  (BURSTTConstant.py)
+* use a single module to read base ring buffer for both burstt256 & 64 versions  (BaseRingBuffer.py)
+* data can be streamed with "beam" and "intensity" option, with either finite or infinite duration.  (streamData.py)
+* Both ring buffers are run simultaneously by using multiprocessing and barrier (it was done by manually submitting "at" jobs)
+* Processes can be interrupted by deleting a loop-control file (--loop_file  option), without the need to manually search and kill PIDs.
+* Automatic log generation: a text file is saved to ~/burstt-log/obs-log/  by default
+* Printing out commands before submitting these jobes (--debug option) 
 == Observation plan ==
 ''check_times/check_times_bf256_target.py'' will generate 3-column text
 
