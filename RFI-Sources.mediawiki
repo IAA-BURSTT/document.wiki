@@ -1,0 +1,48 @@
+
+==Lightning==
+
+Lighting monitors:
+* [https://www.cwa.gov.tw/V8/C/W/OBS_Lightning.html Lightning monitor of CWA]: only today's data.
+* [https://qpeplus.cwa.gov.tw/pub/?r=189281  CWA QPESUMS 劇烈天氣監測系統]
+* Historical data: ...
+
+==Satellites==
+=== Orbital data and monitor ===
+...
+
+=== Military UHF satellite communicatoin (SatCom)===
+
+e.g., [https://en.wikipedia.org/wiki/Mobile_User_Objective_System MUOS] by US Navy. 
+
+
+*250-280 MHz
+** can be detected worldwide
+*350-380 MHz
+** can be detected worldwide
+*430-360 MHz 
+**Ref: [https://www.sciencedirect.com/science/article/pii/S016890021830411X?via%3Dihub  Dynamic tunable notch filters for the Antarctic Impulsive Transient Antenna (ANITA)] : describe the UHF SatCom detected during its flights. 
+
+
+===StarLink===
+**[https://www.aanda.org/articles/aa/full_html/2023/10/aa47654-23/aa47654-23.html Detection of intended and unintended emissions from Starlink satellites in the SKA-Low frequency range, at the SKA-Low site, with an SKA-Low station analogue, A&A, 2023]
+
+===What BURSTT found===
+Some recurring narrowband RFI
+*500-550 MHz
+* ~680 MHz
+* ...
+
+
+==Flight==
+
+Airplane can reflect radio waves, e.g., DTV.
+
+
+* [https://www.flightradar24.com/24.58,121.49/9 FlightRadar24 tracker]
+* Flight route:  [https://zh.wikipedia.org/wiki/%E5%8F%B0%E5%8C%97%E9%A3%9B%E8%88%AA%E6%83%85%E5%A0%B1%E5%8D%80  台北飛航情報區 Taipei Flight Information Region, Taipei FIR]
+
+==Meteor==
+
+induced plasma also can reflect. Monitor?
+
+
