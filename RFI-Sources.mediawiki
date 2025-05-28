@@ -18,9 +18,17 @@ Lightning mapping with radio telescope
 
 
 
-=== Orbital data and monitor ===
-*[https://en.wikipedia.org/wiki/Two-line_element_set Two-Line Elements (TLE)]
+=== Orbital data (TLE)===
+[https://en.wikipedia.org/wiki/Two-line_element_set Two-Line Elements or Three-Line Elements (TLE)]
+
+* [http://celestrak.org/ CelesTrak]
+** [https://celestrak.org/NORAD/elements/ CelesTrak NORAD elements]
+
+
+=== Satellite monitor ===
 *[https://www.heavens-above.com/AllSats.aspx?lat=24.7805&lng=121.4924&loc=Unnamed&alt=0&tz=ChST Daily predictions for brighter satellites]: for optical observation, nighttime only 
+
+
 === Military UHF satellite communicatoin (SatCom)===
 
 e.g., [https://en.wikipedia.org/wiki/Mobile_User_Objective_System MUOS] by US Navy. 
