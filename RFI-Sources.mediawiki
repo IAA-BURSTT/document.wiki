@@ -53,4 +53,22 @@ Airplane can reflect radio waves, e.g., DTV.
 
 induced plasma also can reflect. Monitor?
 
+==Electronics==
+
+*Switching devices produces pulses. 
+*Spark and ignition, e.g., power line
+
+===Self-generated RFI===
+The following are known and verified in shielded room (SH).
+* server, FPGA
+* CCTV camera and recorder: can also radiate via wires
+* VGA cable, USB cable, Ethernet cables
+** both close- and open-end can radiate. So please unplug it if possible.
+** Cat 8 cable with double shield is better than other categories.
+* USB power bank:  Do NOT use this for RF survey
+* switch-type power supply
+** linear power supply is better: some model has no detectable RFI.
+* power inverter (DC-to-AC)
+
+
 
