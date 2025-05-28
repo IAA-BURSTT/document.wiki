@@ -27,8 +27,14 @@ e.g., [https://en.wikipedia.org/wiki/Mobile_User_Objective_System MUOS] by US Na
 ** can be detected worldwide
 *350-380 MHz
 ** can be detected worldwide
-*430-360 MHz 
+*430-460 MHz 
 **Ref: [https://www.sciencedirect.com/science/article/pii/S016890021830411X?via%3Dihub  Dynamic tunable notch filters for the Antarctic Impulsive Transient Antenna (ANITA)] : describe the UHF SatCom detected during its flights. 
+
+Ref:
+*[https://uhf-satcom.com/satellite-reception/uhf Satellite reception at UHF]
+* Balachander Ramamurthy et al.,"MIMO Applicability to UHF SATCOM",  2016: "Some advantages that are very unique to UHF SATCOM are its ability to penetrate into buildings and foliage, robustness to adverse weather conditions and portable user terminals (UTs) that are low cost and easy to deploy..... The conventional frequency allocation for a UHF MILSATCOM downlink is between 244 to 270 MHz and uplink between 291 to 317 MHz with low data rates using bandwidths of 5 kHz or 25 kHz"
+
+*[http://www.satellitenwelt.de/uhfmilsat.htm UHF military satellites in the GEO. HEO and LEO]: "The US military and NATO has a global satellite network of geostationary UHF satellites operating in the P band of 243-270 and 292-318 MHz in FM. These serve as command satellites and have the task of transporting tactical data and radio communications between military ground stations, ships, aircraft and mobile land forces, which want to transmit and receive via a satellite without complex antenna systems"
 
 
 ===StarLink===
@@ -40,6 +46,37 @@ Some recurring narrowband RFI
 * ~680 MHz
 * ...
 
+==Digital TV (DTV)==
+*[http://www.dtvc.org.tw/knowledge_04.html 數位電視發射站涵蓋範圍]
+
+
+[https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E6%95%B8%E4%BD%8D%E7%84%A1%E7%B7%9A%E9%9B%BB%E8%A6%96#%E7%8F%BE%E6%9C%89%E9%A0%BB%E9%81%93 Wikipedia:臺灣數位無線電視現有頻道]
+* 中視 533 MHz
+* 公視 545 MHz
+* 民視 557 MHz
+* 原客台 569 MHz
+* 台視 581 MHz
+* 華視 593 MHz
+
+
+==Comminucation==
+===Mobile===
+Walkie-talkie: amateur, taxi, drivers
+* ~144 MHz
+* ~440 MHz
+
+===Maritime===
+15x MHz
+Ref:
+* [https://www.navcen.uscg.gov/international-vhf-marine-radio-channels-freq  International VHF Marine Radio Channels and Frequencies
+* [https://navg.tumt.edu.tw/p/405-1006-17227,c2824.php?Lang=zh-tw 台北海洋科技大學航海系 船舶通訊-無線電頻率]
+
+===4G-LTE===
+[https://www.mobile01.com/topicdetail.php?f=18&t=5441521 台灣4G LTE各業者頻寬頻段與使用技術整理比較-Mobile01]
+
+
+===Aero===
+[https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8C%97%E9%A3%9B%E8%88%AA%E6%83%85%E5%A0%B1%E5%8D%80%E7%84%A1%E7%B7%9A%E9%9B%BB%E9%A0%BB%E7%8E%87%E8%88%87%E5%91%BC%E8%99%9F%E5%88%97%E8%A1%A8  臺北飛航情報區無線電頻率與呼號列表]
 
 ==Aircraft==
 
