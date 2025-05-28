@@ -15,9 +15,12 @@ Lightning mapping with radio telescope
 * Taiwan by Tai-power, "台灣地區電網雷害分布圖之研究完成報告", 2011
 
 ==Satellites==
-=== Orbital data and monitor ===
-...
 
+
+
+=== Orbital data and monitor ===
+*[https://en.wikipedia.org/wiki/Two-line_element_set Two-Line Elements (TLE)]
+*[https://www.heavens-above.com/AllSats.aspx?lat=24.7805&lng=121.4924&loc=Unnamed&alt=0&tz=ChST Daily predictions for brighter satellites]: for optical observation, nighttime only 
 === Military UHF satellite communicatoin (SatCom)===
 
 e.g., [https://en.wikipedia.org/wiki/Mobile_User_Objective_System MUOS] by US Navy. 
