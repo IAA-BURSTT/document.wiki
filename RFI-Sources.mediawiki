@@ -33,7 +33,7 @@ Some recurring narrowband RFI
 * ...
 
 
-==Flight==
+==Aircraft==
 
 Airplane can reflect radio waves, e.g., DTV.
 
