@@ -1,10 +1,18 @@
 
 ==Lightning==
 
-Lighting monitors:
+* [https://www.sciencedirect.com/science/article/pii/S037015731300375X?via%3Dihub J. Dwyer & M. Uman, "The physics of lightning", Physics Reports, 2014]: review article
+
+
+
+Lightning mapping with radio telescope
+* LOFAR has several paper on these [https://www.nature.com/articles/s41586-019-1086-6  B. Hare et al, "Needle-like structures discovered on positively charged lightning branches", Nature, 2019]
+
+===Lighting monitor===
 * [https://www.cwa.gov.tw/V8/C/W/OBS_Lightning.html Lightning monitor of CWA]: only today's data.
 * [https://qpeplus.cwa.gov.tw/pub/?r=189281  CWA QPESUMS 劇烈天氣監測系統]
 * Historical data: ...
+* Taiwan by Tai-power, "台灣地區電網雷害分布圖之研究完成報告", 2011
 
 ==Satellites==
 === Orbital data and monitor ===
