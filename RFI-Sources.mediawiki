@@ -79,7 +79,7 @@ Walkie-talkie: amateur, taxi, drivers
 ===Maritime===
 15x MHz
 Ref:
-* [https://www.navcen.uscg.gov/international-vhf-marine-radio-channels-freq  International VHF Marine Radio Channels and Frequencies
+* [https://www.navcen.uscg.gov/international-vhf-marine-radio-channels-freq  International VHF Marine Radio Channels and Frequencies]
 * [https://navg.tumt.edu.tw/p/405-1006-17227,c2824.php?Lang=zh-tw 台北海洋科技大學航海系 船舶通訊-無線電頻率]
 
 ===4G-LTE===
@@ -99,7 +99,7 @@ Airplane can reflect radio waves, e.g., DTV.
 
 ==Meteor==
 
-induced plasma also can reflect. Monitor?
+The induced plasma by meteors can also reflect radio. Monitor?
 
 ==Electronics==
 
