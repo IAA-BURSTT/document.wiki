@@ -3,19 +3,44 @@ To start and stop data acquisition (DAQ) using utility scripts by Shih-Hao. THe 
 
 The following run the script under */home/ubuntu/shwang/script*
 
-#
+## Check DAQ Status
+>[!IMPORTANT]
+> Always check the status before doing further actions
+
+
 ## Start DAQ 
 ```
 ./initDAQ.sh bf
 ```
-where *bf* denotes beamforming, running the default version (rudp64_wrbd_3 at LTN)
+where *bf* denotes beamforming, running the default version (rudp64_wrbd_3 at LTN).
 
-## Stop DAQ
+To run a different version, do
 ```
-./stopDAQ.sh
+./initDAQ.sh ${DAQMode}
 ```
 
+For example, to run 16-bit DAQ mode, do
+```
+./initDAQ.sh rudp16
+```
 
+Please see the script to find the list of available DAQ modes.
+
+The script consists of two parts, which can be run individually, as detailed below:
+1. Start and Monitor TCP socket listener to Shared Memory
+2. Start DAQ program *bursttd*, *wrbd*
+
+### Start and Monitor TCP socket listener to Shared Memory
+
+To start *sock2shmd* for TCP socket listener and  *wshmd* to monitor the status of shared memory
+```
+./shm.sh
+```
+>[!NOTE]
+> *wshmd* always follows *sock2shmd* for correct pointer to access the shared memory
+
+### Start DAQ program *bursttd*, *wrbd*
+version dependent
 
 ## Loading 1st Beamforming Matrix (E-W) on FPGA
 >[!NOTE]
@@ -38,3 +63,28 @@ In this example, the N-S beams point toward the Sun, Crab, 3C48, PSR B0329+54 at
 >
 >The angles can be checked with 
 > `(kylin) $ obs_planner.py  sun b0329+54 crab 3c48 -d 250601 --site longtien`
+
+
+## Stop DAQ
+>[!NOTE]
+>
+> remove the loop file to terminate the intensity streaming  before running stopping DAQ below
+
+```
+./stopDAQ.sh
+```
+this kill the default version of *sock2shmd, wshmd, wrbd, bursttd*. 
+
+To kill other version 
+
+```
+./stopDAQ.sh ${DAQMode}
+```
+
+where *$DAQMode* is the same as for *initDAQ.sh*. For example, to stop *rudp16*
+```
+./stopDAQ.sh rudp16
+```
+
+
+
