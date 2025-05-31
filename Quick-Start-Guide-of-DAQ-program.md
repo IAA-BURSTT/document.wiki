@@ -7,6 +7,10 @@ The following run the script under */home/ubuntu/shwang/script*
 >[!IMPORTANT]
 > Always check the status before doing further actions
 
+```
+./getDAQProcStat.sh
+```
+which shows the essential processes and their PIDs.
 
 ## Start DAQ 
 ```
@@ -43,12 +47,20 @@ To start *sock2shmd* for TCP socket listener and  *wshmd* to monitor the status 
 version dependent
 
 ## Loading 1st Beamforming Matrix (E-W) on FPGA
+
+>[!TIP]
+> the 1st BFM needs to be generated from 16-bit observation
+
 >[!NOTE]
 >
 > *bursttd\** should be stopped before reloading 1st BFM
+
+For LTN station,
 ```
 (rfsoc) [ubuntu@burstt5 python_zcu216 (master)]$  python reload_burstt5-wsh.py  bf64_300m  --freq0 300. --bfmid LTN-bf16-300MHz-20250508-b0_minus_flip   --no-reload
 ```
+where **--no-reload** means do not reload bitcode (Important!), *bf64_300m* for choosing the bitcode (optional), setting starting frequency to 300 MHz, using the 1st BFM under folder  */home/ubuntu/rfsoc/python_zcu216/BFM/LTN-bf16-300MHz-20250508-b0_minus_flip* 
+
 ## Loading 2nd Beamforming Matrix (N-S) on server
 
 For LTN station with 2m spacing, 
