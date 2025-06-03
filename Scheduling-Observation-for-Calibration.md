@@ -16,7 +16,6 @@ $ obs_planner.py  sun b0329+54 crab 3c48 3c147 casA cyga -d 250602 --site fushan
 $ obs_planner.py  sun b0329+54 crab 3c48 3c147 casA cyga -d 250602 --site longtien
 ```
 
-
 2. Run the simulation using the time range and the beamforming setting of each station. 
 
 In this example, I generate all simulations on LTN burstt5 server.
@@ -43,11 +42,11 @@ The script will generate
 Please find the suitable time range for recording the data.
 
 
-### Scheduling observation
+### 2. Scheduling observation
 
 *~/shwang/script/*
 
-1. Upload the *times_\*.txt* file to the servers of each station:
+#### 1. Upload the *times_\*.txt* file to the servers of each station:
 
 For example, FUS station: on any of server burstt11-14 
 ```
@@ -56,12 +55,14 @@ For example, FUS station: on any of server burstt11-14
 where *sshCommand.sh* run its appended command on burstt11-14 via ssh remotely.
 
 
-2. Select the disks with sufficient free space and without data streaming. 
-* Data rate:
-* HDD writing speed: ~100 MB/s
-Therefore, at lease 2 disks are required to catch up the data recording.
+#### 2. Select the disks with sufficient free space and without data streaming. 
+* Single-beam baseband data rate:  1 beams * 1024 ch * (4+4 bit) in 2.56e-6 s = **400 MB/s** --> 1.3 TB / hour
 
-3. Dry-run the scheduling script with *--debug* option for inspection
+* HDD writing speed: ~100 MB/s
+
+Therefore, The recording needs to be divided into at least **4 HDDs (2 HDDs per ring buffer)** to catch up the data recording.
+
+#### 3. Dry-run the scheduling script with *--debug* option for inspection
 
 >[!IMPORTANT]
 > Please use *--debug* for testing without submitting the jobs. You can remove the option after making sure the printout is correct.
@@ -79,8 +80,13 @@ LTN station
 python scheduleObs.py  beam --stn LTN -c  ../plan/times_PSR_B0329+54_20250602_Longtien_16x4_b0_-6.7.txt  --start 20250602_104000 --end 20250602_105000 --disk_ids 1 2 5 6  -n 2  --loop_file ../online/loop_obs.txt --debug
 ```
 
+Please check the observation log in *~/burstt-log/obs_log/*:
 
-4. After confirmation, run the scheduling script
+* start time, end time, duration
+* output folders
+
+
+#### 4. After confirmation, run the scheduling script
 FUS station: on any of server burstt11-14 
 ```
 python ./shwang/script/scheduleObs.py  beam --stn FUS  -c  ./shwang/plan/times_PSR_B0329+54_20250602_Fushan_16x16_b0_-7.5.txt  --start 20250602_104000 --end 20250602_105000  -n 3 --loop_file ./shwang/online/loop_obs.txt --disk_ids 7 8 9 10 11 12"
@@ -98,25 +104,47 @@ python scheduleObs.py  beam --stn LTN -c  ../plan/times_PSR_B0329+54_20250602_Lo
 
 The beam-switching command and baseband data recording aree scheduled as *at* jobs.
 
-3. Check the schedule: on each server one can check the *at* jobs containing *beam* string by
+#### 5. Check the schedule: on each server one can check the *at* jobs containing *beam* string by
 ``` lsat beam```
 
 >[!TIP]
 >It is recommended to have at least one beam-switching command scheduled prior to the data recording command, because the current beam ID may not be the desired one. The data files are also named after the beam ID when they are created.
 
-4. Check if the beam ID
+Example output:
+``` 
+[ubuntu@burstt12 script (master)]$ lsat beam
+At Job: [662] Mon Jun 2 09:30:00 2025 a ubuntu
+sleep 30;/home/ubuntu/rudp256/sendsocket -beamid 219 
+At Job: [663] Mon Jun 2 09:38:00 2025 a ubuntu
+sleep 30;/home/ubuntu/rudp256/sendsocket -beamid 218 
+At Job: [664] Mon Jun 2 09:58:00 2025 a ubuntu
+sleep 0;/home/ubuntu/rudp256/sendsocket -beamid 217 
+At Job: [665] Mon Jun 2 10:17:00 2025 a ubuntu
+sleep 0;/home/ubuntu/rudp256/sendsocket -beamid 216 
+At Job: [666] Mon Jun 2 10:35:00 2025 a ubuntu
+sleep 30;/home/ubuntu/rudp256/sendsocket -beamid 215 
+At Job: [671] Mon Jun 2 10:40:00 2025 a ubuntu
+sleep 0; /opt/python/miniconda3/envs/bursttda/bin/python /home/ubuntu/shwang/script/streamData.py FUS beam 600 -n 3 --shift 0  --log /home/ubuntu/burstt-log/obs_log/obs-FUS-beam-burstt12-20250602_104000.log --loop_file ./shwang/online/loop_obs.txt --out_dirs /burstt12/disk7/beam /burstt12/disk8/beam /burstt12/disk9/beam /burstt12/disk10/beam /burstt12/disk11/beam /burstt12/disk12/beam >> /home/ubuntu/burstt-log/obs_log/obs-FUS-beam-burstt12-20250602_104000.log 2>&1 
+At Job: [667] Mon Jun 2 10:54:00 2025 a ubuntu
+sleep 0;/home/ubuntu/rudp256/sendsocket -beamid 214 
+At Job: [668] Mon Jun 2 11:12:00 2025 a ubuntu
+sleep 30;/home/ubuntu/rudp256/sendsocket -beamid 213 
+At Job: [669] Mon Jun 2 11:31:00 2025 a ubuntu
+sleep 0;/home/ubuntu/rudp256/sendsocket -beamid 212 
+At Job: [670] Mon Jun 2 11:50:00 2025 a ubuntu
+sleep 0;/home/ubuntu/rudp256/sendsocket -beamid 211 
+```
+
+ 6. Check if the beam ID-switching command is working
 >[!NOTE]
 > Sometimes, the *sock2shmd* has no response to *sendsocket* command. In this case, please restart *sock2shmd* and related programs. see  [Quick Start Guide of DAQ program](https://github.com/IAA-BURSTT/document/wiki/Quick-Start-Guide-of-DAQ-program)
 
-### Inspect data recording 
+### 3. Inspect and Transfer data for VLBI
 * Does recording start as expected? If Not, terminate it by deleting the loop file.
 * Is data size correct?
 
-
-### Transfer data for VLBI
 >[!NOTE]
 > Avoid transferring via Wireguard VPN which server has limited bandwidth. Transfer data using public IP.
->
 
 * create folder on remote server (burstt0)
 * rsync data with bandwidth limit *--bwlimit=*
