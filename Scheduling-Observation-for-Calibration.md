@@ -7,7 +7,7 @@ The following scripts are executed in *bursttda* environment (wich *PATH* includ
 
 ## Case: PSR B0329+54 at FUS and LTN stations
 
-(SH) The following show how to record single-beam baseband data at both stations for VLBI calibration.
+(SH) The following show how to record single-beam baseband data at both stations for VLBI calibration. The observation is between 2025-06-02 10:40-10:50 LT
 
 ### 1. Plan observation
 1. Check the rough time range for the observation, e.g., around the transit time.
@@ -48,7 +48,7 @@ Please find the suitable time range for recording the data.
 
 #### 1. Upload the *times_\*.txt* file to the servers of each station:
 
-For example, FUS station: on any of server burstt11-14 
+For example, FUS station: on any of server burstt11-14, download the config files from burstt5:
 ```
  ./sshCommand.sh "rsync -avh ubuntu@10.23.120.104:./shwang/plan/times_PSR_B0329+54_20250602_Fushan_16x16_b0_*  ./shwang/plan"
 ```
@@ -67,7 +67,7 @@ Therefore, The recording needs to be divided into at least **4 HDDs (2 HDDs per 
 >[!IMPORTANT]
 > Please use *--debug* for testing without submitting the jobs. You can remove the option after making sure the printout is correct.
 
-e.g. *~/shwang/plan/*
+e.g. the text file is in *~/shwang/plan/*
 
 For example, FUS station: on any of server burstt11-14 
 ```
@@ -89,7 +89,7 @@ Please check the observation log in *~/burstt-log/obs_log/*:
 #### 4. After confirmation, run the scheduling script
 FUS station: on any of server burstt11-14 
 ```
-python ./shwang/script/scheduleObs.py  beam --stn FUS  -c  ./shwang/plan/times_PSR_B0329+54_20250602_Fushan_16x16_b0_-7.5.txt  --start 20250602_104000 --end 20250602_105000  -n 3 --loop_file ./shwang/online/loop_obs.txt --disk_ids 7 8 9 10 11 12"
+./sshCommand.sh  "python ./shwang/script/scheduleObs.py  beam --stn FUS  -c  ./shwang/plan/times_PSR_B0329+54_20250602_Fushan_16x16_b0_-7.5.txt  --start 20250602_104000 --end 20250602_105000  -n 3 --loop_file ./shwang/online/loop_obs.txt --disk_ids 7 8 9 10 11 12"
 ```
 
 LTN station:
