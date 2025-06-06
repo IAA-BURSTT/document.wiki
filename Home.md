@@ -24,6 +24,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[Fushan - start procedure after shutdown]]
 
+[[Scheduling-Observation-for-Calibration]]
+
 *** 
 # GNSS Related
 
