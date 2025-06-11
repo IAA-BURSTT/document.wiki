@@ -24,6 +24,12 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[Fushan - start procedure after shutdown]]
 
+--
+
+[[BURSTT raw data format]]
+
+[[Quick Start Guide of DAQ program]]
+
 [[Scheduling Observation for Calibration]]
 
 *** 
