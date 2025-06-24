@@ -24,6 +24,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[Fushan - start procedure after shutdown]]
 
+[[Hawaii - quickstart]]
+
 --
 
 [[BURSTT raw data format]]
