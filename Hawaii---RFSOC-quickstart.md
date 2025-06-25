@@ -4,6 +4,32 @@ This guide assumes that the system has been configured. The document is intended
 
 The first RFSOC (also referred to as just the FPGA) has a control IP of 192.168.40.215.
 
+## account setup (once per account)
+
+Some of the functions mentioned here require setting up the account environment. 
+
+* link the rfsoc working directory (to your home directory)
+
+cd
+
+ln -fs /data/rfsoc .
+
+* add the following into your .bashrc (/home/your_name/.bashrc)
+
+source /data/kylin/bin/start_bashrc.example
+
+export PATH1=$PATH
+
+alias rfsoc="export PATH=$PATH:$HOME/rfsoc/python_zcu216:$HOME/rfsoc/python_zcu216/config_arp; . $HOME/scripts/mod_activate.sh rfsoc; cd $HOME/rfsoc/python_zcu216"
+
+alias rfsoc_off="conda deactivate; module rm python/miniconda3; export PATH=$PATH1"
+
+* the current terminal can be closed. and new terminals will have the needed command to start various environments:
+
+bda --> will start the (bursttda) environment for data analysis
+
+rfsoc --> will start the (rfsoc) environment for interacting with the RFSOC/FPGA
+
 ## After booting up the server and making all the connections
 
 * verify/restart the FPGA control DHCP service (dnsmasq) is running
