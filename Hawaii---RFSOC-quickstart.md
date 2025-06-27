@@ -20,7 +20,7 @@ source /data/kylin/bin/start_bashrc.example
 
 export PATH1=$PATH
 
-alias rfsoc="export PATH=$PATH:$HOME/rfsoc/python_zcu216:$HOME/rfsoc/python_zcu216/config_arp; . $HOME/scripts/mod_activate.sh rfsoc; cd $HOME/rfsoc/python_zcu216"
+alias rfsoc="export PATH=$PATH:$HOME/rfsoc/python_zcu216:$HOME/rfsoc/python_zcu216/config_arp; . /data/kylin/bin/mod_activate.sh rfsoc; cd $HOME/rfsoc/python_zcu216"
 
 alias rfsoc_off="conda deactivate; module rm python/miniconda3; export PATH=$PATH1"
 
