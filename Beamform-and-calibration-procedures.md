@@ -8,7 +8,7 @@ There are a few components to the updates:
 ### Saves only the instrumental calibration information per FPGA
 The 'save_eigenmode.py' now saves the bandpass equalization and the instrumental delay correction into a single array (.npy file) in the .check output folder.
 
-Note that 'save_eigenmode.py' now takes the geometric delay into account. Therefore the calibration data (16-bit data) does not have to be taken at transit time. Any time when the Sun is above the local horizon can be used.
+Note that 'save_eigenmode.py' now takes the geometric delay into account. Therefore the calibration data (16-bit data) does not have to be taken at transit time. Any time when the Sun is above the local horizon can be used. However, due to antenna attenuation, if the data were taken at a lower elevation, a longer integration time (number of packets used) is needed when running 'save_eigenmode.py'. Typically, for data taken between 10 am and 2 pm, 32768 packets (i.e. save_eigenmode.py -n 32768) are used to get the bandpass solution.
 
 The .npy files have been renamed and copied to burstt9:~/rfsoc/python_zcu216/BFM/eigen_240719/
 ```
@@ -29,10 +29,43 @@ There is a new script 'zcu216_writeBFM_log.py'. It takes '-b <BFM_ID>', where <B
 ### New reload_fpga.py
 Combining the new 'zcu216_100g_config2_log.py' and 'zcu216_writeBFM_log.py', this new script 'reload_fpga.py' can be used on an arbitrary number of boards specified on the command line. Please check the usage for an explanation. (or wait till this part is fleshed up later)
 
+An example usage:
+```
+./reload_fpga.py --bc bf256 [-c fpga_configs/fushan_sw] -B board_bf256_v2 -b FUS_eigen_250719 [--site FUS] --rows all --op "--file_flag fushan_flags_250629.txt -q" [--beam0 -7.5] --no-reload
+```
+
+[default option] in the square bracket can be omitted unless you want to change it. (e.g. need to change these for Nantou and Green Island)
+
+
+FUS_eigen_250719 contains the latest antenna calibration (.npy files)
+
+fushan_flags_250629.txt is the known bad antennas that should be flagged
+
+--rows all
+
+all is currently only applicable in Fushan. In general, please use a quoted string to specify the rows to operate on, e.g. --rows '1 2 3 4'
+The rows are counted from 1 to 16 here, but differently in the 2nd BFM. Sorry about that. I will make it more consistent later.
+
+--op '-q' means to skip zeroing out the 1st BFM and directly writes the new matrix. makes it a little faster.
+
+--no-reload is important because we just want to change the BFM on the fly. if we reload the bitcode, then we will need to kill the hung-up bursttd256 processes and restart the baseband program. So, be sure to add this option.
+
+Omit the '--no-reload' and we will reload the bitcode for FPGA(s).
+
+
 ### New second_cal64.py
 Given a set of baseband data from bf64 (i.e. ring?.YYYYmmsddHHMMSS.bin), this script derives the delay correction needed for each FPGA. The main result (the delay correction) is shown in the terminal. However, several diagnostic plots are also generated and saved in 'cal_YYYYmmddHHMMSS.check/'. 
 
 Note that the geometric delay is also taken into account (similar to the save_eigenmode.py mentioned above). Therefore calibration (baseband) data can be taken any time the Sun is above the local horizon, not limited to the transit time.
+
+To run this script, please specify the baseband data from the same snapshot (different 'orders' with the same filename timestamp). Since this baseband data is obtained with 1st beamform in the FPGA, the flux of the Sun is attenuated by the 1st beams. Please use the 'check_times_target_bf256.py' script to estimate the optimal time for taking the snapshot and use it for analysis.
+
+
+### New second_cal256.py
+Similar to the bf64 version, this version works for data from the bf256 system (i.e. Fushan).
+
+
+
 
 # Earlier approach
 still works. (to be added later)
