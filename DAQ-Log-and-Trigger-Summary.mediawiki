@@ -123,15 +123,15 @@ station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set 
 |-
 | GRN || Green Island
 |-
-| KMN || Kinmen
+| KMN || Kinmen Island
 |-
 | OGW || Ogasawara, Japan
 |-
-| IND || Gauribidanur, India
+| GBD || Gauribidanur, India
 |-
 | HWI || Pahala, Hawaii
 |-
-| PYC || Pyeongchang
+| PYC || Pyeongchang, Korea
 |}
 
 
