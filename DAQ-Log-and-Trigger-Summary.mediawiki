@@ -110,6 +110,7 @@ Then restart the chrony daemon and check its status
 
 station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set to read-only (mode 444).
 * '''Station ID''': 3-letter uppercase. Tentative ID listed in the table
+** defined in ''BURSTTConstant.py'' and ''BURSTTConstant.sh''
 ** used as log folder name.
 {| class="wikitable" style="text-align:center;"
 ! style="background:#FFE5B4" | station code
@@ -129,7 +130,7 @@ station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set 
 |-
 | GBD || Gauribidanur, India
 |-
-| HWI || Pahala, Hawaii
+| PHL || Pahala, Hawaii
 |-
 | PYC || Pyeongchang, Korea
 |}
