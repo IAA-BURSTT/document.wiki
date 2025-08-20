@@ -7,39 +7,46 @@ The following scripts are executed in *bursttda* environment (wich *PATH* includ
 
 ## Case: PSR B0329+54 at FUS and LTN stations
 
+>[!NOTE]
+> You can find the following commands at /home/ubuntu/shwang/script/note/note-*.txt and simply copy them and modify the parameters accordingly.
+ 
 (SH) The following show how to record single-beam baseband data at both stations for VLBI calibration. The observation is between 2025-06-02 10:40-10:50 LT
 
 ### 1. Plan observation
-1. Check the rough time range for the observation, e.g., around the transit time.
+1. Check the rough time range for the observation, e.g., around the transit time, using Kyle's script (at /data/kylin/bin/ , or under 'bursttda' environment)
 ```
 $ obs_planner.py  sun b0329+54 crab 3c48 3c147 casA cyga -d 250602 --site fushan6
 $ obs_planner.py  sun b0329+54 crab 3c48 3c147 casA cyga -d 250602 --site longtien
+$ obs_planner.py  sun b0329+54 crab 3c48 3c147 casA cyga -d 250602 --site lyudao
 ```
 
-2. Run the simulation using the time range and the beamforming setting of each station. 
+2. Run detailed simulation using the time range and the beamforming setting of each station. 
 
-In this example, I generate all simulations on LTN burstt5 server.
+In this example, all simulations are generated on LTN burstt5 server. The working directory is at /home/ubuntu/shwang/script unless specified
 
 FUS station with regular 2D beam spacing
 ```
-python check_times_bf256_target_v2.py 16 16 -7.5 -7.5 PSR_B0329+54 20250602 --start 093000 --end 120000 --site FUS
+python ./sim/check_times_bf256_target.py 16 16 -7.5 -7.5 PSR_B0329+54 20250602 --start 093000 --end 120000 --site FUS
 ```
 
 LTN station with MED antennas and customized N-S beams:
 ```
-python check_times_bf256_target_v2.py 16 4 -6.7 -1.5 PSR_B0329+54 20250602 --start 093000 --end 120000 --site LTN --angle '-1.5 -1.68 9.57  30.95' --hwhm 100 
+python check_times_bf256_target.py 16 4 -6.8 -1.5 PSR_B0329+54 20250602 --start 093000 --end 120000 --site LTN --angle '-1.5 -1.68 9.57  30.95' --hwhm 100 
 ```
-where *-6.7* is empirical value of 1st (E-W) beam ID offset. Please compare the simulated results to find the best match between stations.
+where *-6.8* is empirical value of 1st (E-W) beam ID offset that best matches with FUS station's default -7.5 ID offset. Please compare the simulated results to find the best match between stations.
 
 >[!NOTE]
 >To adjust E-W beam ID offset of the station, please refer to [Quick Start Guide of DAQ program](https://github.com/IAA-BURSTT/document/wiki/Quick-Start-Guide-of-DAQ-program)
 
 The script will generate 
-* *times_PSR_B0329+54_<Date>_<Station>_<Beam setting>.txt* listing when to switching E-W beam ID;
+* *times_PSR_B0329+54_<Date>_<Station>_<Beam setting>.txt* listing when to switching E-W beam ID; will be used in next step.
 * *times_PSR_B0329+54_<Date>_<Station>_<Beam setting>.png* showing expected beam intensity of the source. 
-* (new ver: and *npz for cross check with observation). 
+* (new ver: and *npz for cross check with observation if --npz option is added). 
 
 Please find the suitable time range for recording the data.
+
+>[!NOTE]
+> Please check if the beam ID and time in times_PSR_B0329+54_<Date>_<Station>_<Beam setting>.txt are reasonable, e.g., the beam ID should decrease sequentially with time. Remove the lines that are not.
 
 
 ### 2. Scheduling observation
@@ -52,8 +59,10 @@ For example, FUS station: on any of server burstt11-14, download the config file
 ```
  ./sshCommand.sh "rsync -avh ubuntu@10.23.120.104:./shwang/plan/times_PSR_B0329+54_20250602_Fushan_16x16_b0_*  ./shwang/plan"
 ```
-where *sshCommand.sh* run its appended command on burstt11-14 via ssh remotely.
+where *sshCommand.sh* run its appended command on burstt11-14 via ssh remotely. The command must be quoted.
 
+>[!NOTE]
+> The relative path passed to SSH should be relative to /home/ubuntu . 
 
 #### 2. Select the disks with sufficient free space and without data streaming. 
 * Single-beam baseband data rate:  1 beams * 1024 ch * (4+4 bit) in 2.56e-6 s = **400 MB/s** --> 1.3 TB / hour
