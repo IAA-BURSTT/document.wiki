@@ -322,8 +322,9 @@ $ info_h5.py [h5 file name]
 
 
 use ''show_fpga_window.py'' to plot all windows of a given .vish5 file
- show_fpga_window.py result_short2_4ant.vish5 --aconf FUSHAN6_test.config --interp5e5 --gant 6.0 --plot
+ show_fpga_window.py result_short2_4ant.vish5 --aconf FUSHAN6_test.config --interp 4.2e5 5.6e5 --gant 6.0 --plot
 
+* --aconf  antenna configuration: read a 4-column text, and use the 1st, 2nd, 3rd column as (X, Y, Z) coordinates, respectively. The 0th column (antenna ID) is ignored.
 * --interp: Look up solar flux in Jy at 410 and 610 MHz 
 ** [https://www.sws.bom.gov.au/World_Data_Centre/1/10  https://www.sws.bom.gov.au/World_Data_Centre/1/10] : However, 410 & 610 MHz data became unstable since 2024-03-19 and later unavailable.
 
