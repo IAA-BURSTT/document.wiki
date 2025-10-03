@@ -383,6 +383,21 @@ Or follow the same steps as reset counters using config_arp/zcu_new_control.py
  resetepoch(fpgas, cmd=6)
 cmd=6 will reset both clock and PPS counters and reset 100GbE interface.
 
+=== RuntimeError: Either filename or parsed fpg data must be given ===
+This happens when accessing FPGA registers before its bitcode is loaded.
+
+Possible Cause: unexpected power outage / cycle . One can check the uptime of the FPGA, for example
+ $ ssh casper@[FPGA IP]
+ casper@localhost:~$ uptime
+ 18:33:02 up  2:55,  1 user,  load average: 0.08, 0.02, 0.01
+
+
+Solution: the FPGA bitcode needs to be reloaded. 
+
+
+
+
+
 ===(Critical) FPGAs are not synchronized===
 disp_header.py show the data header of xxx block, working when bursttd is running.
 
