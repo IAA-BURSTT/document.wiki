@@ -6,7 +6,16 @@ When the pulse search program (bonsai) issues a detection trigger to all station
 
 Logs of different parts are kept separately, depending on the expected frequency they will be changed.
 
-===On each DAQ server===
+===On pulse-searching server===
+*~/burstt-log/
+** trigger/ :  event summary in JSON file:  '''event-[Timestamp].json'''
+*** DM_t0 : coarse-grained searched parameter space of dispersion measure vs pulse arrival time.
+*** SNR-beam :  2D map of SNR vs all beams
+*** waterfall_dedisp : de-dispersed intensity waterfall plot
+*** waterfall_incoh : original intensity waterfall plot of incoherent beam 
+*** waterfall_orig  : original intensity waterfall plot of the triggered beam
+
+===On each beamforming server===
 *~/burstt-log/
 ** station/ : station configuration
 ** fpga/ :  FPGA configuration log, including bitcode and beamforming matrix, temperature.
@@ -107,6 +116,8 @@ Then restart the chrony daemon and check its status
 
 
 ==Station configuration==
+
+(To be updated, now  config/[Stn].JSON is used instead of text file)
 
 station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set to read-only (mode 444).
 * '''Station ID''': 3-letter uppercase. Tentative ID listed in the table
@@ -227,14 +238,66 @@ when servers starts bursttd (server config summary). Some information is availab
 version |  (header) | 2nd beamform config 
 *bursttd16 keep log at  “/var/log/messages “ but may mix with other system message
 
-==Trigger summary==
 
-Upon receiving trigger from main station via ''sendsocket'' command (TCP/IP), the DAQ server generate a summary for the event.
+== Event Summary ==
+
+At pulse searching server (currently burstt15, /data/yhtseng/sujin ),
+
+* How it is called:  double_test_cy_int8_12k_bindex_0410_2ring_opt2_8k.py >>>  send_trigger.py   >>>  sample_genEventSummary.py  >>> generateEventSummary()
+
+An example of the event summary
+```
+{
+    "EventID": "20250713_094930Z",
+    "Timestamp": "2025-07-13T09:49:30.330245+00:00",
+    "UnixTime": 1752400170.330245,
+    "DM": 150.93414346199845,
+    "BeamID": 37,
+    "MaxSNR": 13.71875,
+    "DM-t0": "trigger_20250713-094930.092677_beam37_DM-t0_dm150.9_sn13.7.png",
+    "DM-t0_zoomin": "trigger_20250713-094930.092677_beam37_DM-t0_dm150.9_sn13.7_zoomin.png",
+    "MainWaterfall": "trigger_20250713-094930.092677_beam37_intensity_dm150.9_sn13.7.png",
+    "MainWaterfall_zoomin": "trigger_20250713-094930.092677_beam37_intensity_dm150.9_sn13.7_400-550mhz.png",
+    "bonsaiNPZ": "trigger_20250713-094930.092677_beam37_dm150.9_sn13.7.npz",
+    "DedispWaterfall": "trigger_20250713-094930.092677_beam37_dedisp_pulse_dm150.9_sn13.7.png",
+    "IncohDedispWaterfall": "trigger_20250713-094930.092677_beam37_incoh_dedisp_dm150.9_sn13.7.png",
+    "BeamSNRs": {
+        "0": 3.138671875,
+        "1": 3.125,
+        "2": 3.044921875,
+......
+   },
+    "BeamDMs": {
+        "0": 150.6995915685066,
+        "1": 151.05141940874438,
+        "2": 150.64095359513365,
+        "3": 150.75822954187956,
+......
+    },
+    "TriggerSent": true,
+    "SNR-beam": "BeamSNRs-event-20250713_094930Z.png",
+    "Known": false,
+    "Flag": "FRB",
+    "Name_src": null,
+    "DM_src": null,
+    "RA_src": null,
+    "Dec_src": null,
+    "GalLon_src": null,
+    "GalLat_src": null
+}
+```
+
+==Trigger Summary==
+
+Upon receiving trigger from main station via ''sendsocket'' command (TCP/IP), the beamforming server generate a summary for the event.
+
+* How it is called:  rudp*/sock2shmd.c  >>>  /opt/burstt/scripts/genTrigSummary.sh , whicc is symbolic link of /home/ubuntu/shwang/script/genTrigSummary.sh
+* Output : ~/burstt-log/trigger/trig-[Timestamp]-[Station code]-[Server].json"
 
 * Timestamps
-** estimated arrival time of dispersed puls (at highest frequency?) by bonsai 
-** when bonsai server main station sent out the trigger (sendsocket).
-** receipt time: when a server at main and outrigger station received the trigger. for monitoring network delay. from sendsocket log?
+** TrigTime:  estimated arrival time of dispersed pulse (at highest frequency?) by bonsai 
+** TxTime : when bonsai server main station sent out the trigger (sendsocket).
+** RxTime : receipt time, when a server at main and outrigger station received the trigger. for monitoring network delay. from sendsocket log?
 
 * current DAQ config: bitcode, bf matrix: grabbing from FPGA log.
 * data saved successfully?
