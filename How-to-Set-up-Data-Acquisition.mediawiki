@@ -191,7 +191,7 @@ at the latest program folder
 * start (not needed since 2024, bursttd16 automatically start it)
   ./sendsocket -cmd 1
 * take baseband data, e.g.:
- ./sendsocket -cmd 4 -from -1 to -1
+ ./sendsocket -cmd 4 -from -1 -to -1
 which saves the last block
   
 
