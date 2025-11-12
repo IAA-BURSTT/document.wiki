@@ -8,7 +8,8 @@ Post 1st-beamformed baseband data are currently stored to enable optimization of
 
 # ddpack usage
 ## 1. SSH login to burstt14
-At this moment(2025/10/31), ddpack is available on burstt14. In this work, we use burstt14 because this server has enough free HDD storage space.
+At this moment(2025/10/31), ddpack is available on burstt14. 
+In this work, we use burstt14 because this server has enough free HDD storage space.
 
 `[terminal] ssh_burstt14`
 
@@ -22,9 +23,8 @@ If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can c
 
 `[<user_name>@burstt14 ~]$ rsync -avh <user_name>@burstt13:/data/hmasaoka/packages/ddpacktrigger /data/<user_name>/analysis`
 
-%% bin; Basic scripts
-
-%% beamform; Chih-Yi's Fast Python code for reading data and 2nd beamforming
+* bin; Basic scripts
+* beamform; Chih-Yi's Fast Python code for reading data and 2nd beamforming
 
 ## 3. Activate bursttda for analysis environment
 
@@ -46,12 +46,13 @@ If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can c
 `[terminal] rsync -avh <CSVfile_path> <user_name>@burstt14:/data/<user_name>/analysis/ddpacktrigger/bin`
 
 ## 6. Link the triggered baseband data and reduce the data size with ddpack
-The auto_ddpack_ver1.3.py script implements flexible control options, including --tstart and --tend to define the time range of triggered events in UTC from a CSV file, and --station to specify a BURSTT station, automatically applying its associated parameters such as data format. In addition, a --dry-run mode enables users to preview the expected output without performing the actual data reduction, ensuring safe and transparent operation. This system also allows you to skip ddpack processes with --skip-ddpack.
+The `auto_ddpack_ver1.3.py` script implements flexible control options, including `--tstart` and `--tend` to define the time range of triggered events in UTC from a CSV file, and `--station` to specify a BURSTT station, automatically applying its associated parameters such as data format. In addition, a `--dry-run` mode enables users to preview the expected output without performing the actual data reduction, ensuring safe and transparent operation. This system also allows you to skip ddpack processes with `--skip-ddpack`.
 
 `(bursttda) [<user_name>@burstt14 bin]$ python auto_ddpack_ver1.3.py triggers_pulsar_events_202510300650.csv --tstart "2025-10-16T00:00:00" --tend "2025-10-18T00:00:00" --station "Fushan" [--skip-ddpack] [--dry-run]`
 
-`# Check the results
-(bursttda) [<user_name>@burstt14 bin]$ ls
+Check the results
+`(bursttda) [<user_name>@burstt14 bin]$ ls
+
 20251017_171849Z  20251017_174214Z ... 20251017_205219Z`
 
 **[Pipeline Completed] All steps finished successfully!!**
