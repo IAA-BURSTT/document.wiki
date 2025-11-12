@@ -50,7 +50,7 @@ The `auto_ddpack_ver1.3.py` script implements flexible control options, includ
 
 `(bursttda) [<user_name>@burstt14 bin]$ python auto_ddpack_ver1.3.py triggers_pulsar_events_202510300650.csv --tstart "2025-10-16T00:00:00" --tend "2025-10-18T00:00:00" --station "Fushan" [--skip-ddpack] [--dry-run]`
 
-Check the results
+### Check the results
 
 `(bursttda) [<user_name>@burstt14 bin]$ ls`
 
