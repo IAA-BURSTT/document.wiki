@@ -9,7 +9,7 @@ Post 1st-beamformed baseband data are currently stored to enable optimization of
 # ddpack usage
 ## 1. SSH login to burstt14
 At this moment(2025/10/31), ddpack is available on bursttburstt11/12/13/14/16. In this work, we use burstt14 because this server has enough free HDD storage space.
-`[terminal] ssh_burstt14`
+```[terminal] ssh_burstt14```
 If you don’t have any access to BURSTT servers, please request to create your BURSTT account.
 
 ## 2. Move to a work directory
