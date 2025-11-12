@@ -23,12 +23,15 @@ If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can c
 `[<user_name>@burstt14 ~]$ rsync -avh <user_name>@burstt13:/data/hmasaoka/packages/ddpacktrigger /data/<user_name>/analysis`
 
 %% bin; Basic scripts
+
 %% beamform; Chih-Yi's Fast Python code for reading data and 2nd beamforming
 
 ## 3. Activate bursttda for analysis environment
 
 `[<user_name>@burstt14 bin]$ source ./start_bashrc.example`
+
 `[<user_name>@burstt14 bin]$ bda`
+
 `(bursttda) [<user_name>@burstt14 bin]$ `
 
 ## 4. Download a trigger information CSV file from BURSTT Web monitor
