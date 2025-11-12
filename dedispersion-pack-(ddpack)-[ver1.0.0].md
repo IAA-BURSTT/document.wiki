@@ -8,17 +8,21 @@ Post 1st-beamformed baseband data are currently stored to enable optimization of
 
 # ddpack usage
 ## 1. SSH login to burstt14
-At this moment(2025/10/31), ddpack is available on bursttburstt11/12/13/14/16. In this work, we use burstt14 because this server has enough free HDD storage space.
-```[terminal] ssh_burstt14```
+At this moment(2025/10/31), ddpack is available on burstt14. In this work, we use burstt14 because this server has enough free HDD storage space.
+
+`[terminal] ssh_burstt14`
+
 If you don’t have any access to BURSTT servers, please request to create your BURSTT account.
 
 ## 2. Move to a work directory
+
 `[<user_name>@burstt14 ~]$ cd /data/<user_name>/analysis/ddpacktrigger/bin`
+
 If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can copy it from burstt13.
 
-`# Basic scripts
+`
+# Basic scripts
 [<user_name>@burstt14 ~]$ rsync -avh <user_name>@burstt13:/data/hmasaoka/packages/ddpacktrigger /data/<user_name>/analysis
-
 bin; Basic scripts
 beamform; Chih-Yi's Fast Python code for reading data and 2nd beamforming
 `
