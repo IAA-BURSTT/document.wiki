@@ -16,6 +16,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[How to Set up Data Acquisition]]
 
+[[List of FPGAs]]
+
 [[DAQ Log and Trigger Summary]]
 
 [[Notes on server and FPGA configuration]]
@@ -33,6 +35,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 [[Quick Start Guide of DAQ program]]
 
 [[Scheduling Observation for Calibration]]
+
+[[ddpack]]
 
 *** 
 # GNSS Related
