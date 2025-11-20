@@ -1,3 +1,5 @@
+[ver1.0.0]
+
 # Abstract
 
 Post 1st-beamformed baseband data are currently stored to enable optimization of the beam direction toward target sources. However, daily BURSTT trigger data of approximately 0.5 TB impose a heavy load on the storage systems at the Fushan main station and outrigger stations, including Nantou. To alleviate this issue, we developed a data-reduction pipeline, dedispersion pack (ddpack), which reduces file size by eliminating redundant time segments estimated from the incoherent dedispersion delay. The method was implemented and validated using Fushan-triggered data recorded between 2025 October 16 and 18. The architecture and workflow of the ddpack process are presented, demonstrating an effective approach for optimizing data storage in high-rate beamformed systems.
