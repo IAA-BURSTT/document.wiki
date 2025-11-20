@@ -36,7 +36,7 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[Scheduling Observation for Calibration]]
 
-[[ddpack]]
+[[dedispersion pack (ddpack)]]
 
 *** 
 # GNSS Related
