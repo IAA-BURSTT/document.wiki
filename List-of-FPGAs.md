@@ -23,7 +23,7 @@ The FPGA ID listed below represents the last part of the IP address: 192.168.40.
 
 
 ## LTN/Longtien
-### rfsoc control: burstt5 (10.23.102.104)
+### rfsoc control: burstt5 (10.23.120.104)
 * row01: 249
 * row02: 246
 * row03: 245
