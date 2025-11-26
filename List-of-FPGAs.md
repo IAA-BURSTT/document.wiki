@@ -61,3 +61,30 @@ The FPGA ID listed below represents the last part of the IP address: 192.168.40.
 ## PYC/Pyeongchang
 ### rfsoc control: bursttp1 (???)
 * row01: ???
+
+
+## B3/ASIAA
+### rfsoc control: burstt8 (172.19.51.108)
+-- (1st set) --
+* row01: 217
+* row02: 226
+* row03: 230
+* row04: 231
+* row05: 227
+* row06: 228
+* row07: 234
+* row08: 235
+* row09: 236
+* row10: 237
+* row11: 238
+* row12: 239
+* row13: 240
+* row14: 241
+* row15: 242
+* row16: 243
+
+-- (2nd set) --
+* row17: 100
+* row18: 101
+* row19: 102
+* row20: 103
