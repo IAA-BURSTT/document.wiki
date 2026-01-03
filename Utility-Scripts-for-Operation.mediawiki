@@ -314,3 +314,41 @@ from plotBeamSNRsimport *
 PlotBeamSNRs(json_file, out_name=None, out_dir=None, show=False, SNR_lo=None, SNR_hi=None)
 ```
 
+== How to set up ==
+
+current suggested location ~/shwang/script (because some of scripts and cron jobs have hard-coded folder path)
+
+=== Recreate symbolic link './config/StationConfig.json' ===
+* (Important) recreate the symbolic link './config/StationConfig.json'  based on which station the computer is at. This will determine the station code on the generated log files and the remote upload destination. For example, for OGW station
+
+```
+$ ln -vfs ~/shwang/script/config/Stn-OGW.json   ~/shwang/script/config/StationConfig.json
+```
+** >>> This must be done correctly, otherwise you will make conflict on the monitoring server and the monitoring data of other station will be overwritten. 
+
+=== Modify  ~/.bashrc ===
+* Copy the contents to  ~/.bashrc  : this gives shorter commands for querying the DAQ status.
+```
+# for crontab -e
+export EDITOR=vim
+
+# SH's script
+export ScriptDir="/home/ubuntu/shwang/script"
+export PYTHONPATH=${PYTHONPATH}:/home/ubuntu/shwang/script
+alias  lstrig="${ScriptDir}/lsTrigData.sh"
+alias  lscal="${ScriptDir}/lsCalData.sh"
+alias  lsat="${ScriptDir}/lsAtJob.sh"
+alias  lsdaq="${ScriptDir}/getDAQProcStat.sh"
+alias  lsfpga="/opt/python/miniconda3/envs/rfsoc/bin/python ${ScriptDir}/getFPGAInfo.py -vndscpf"
+
+# show git branch with color on CLI
+source /usr/share/git-core/contrib/completion/git-prompt.sh
+export PS1='[\[\e[32m\]\u@\h \[\e[34m\]\W\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\]]\$ '
+```
+
+
+
+
+
+
+
