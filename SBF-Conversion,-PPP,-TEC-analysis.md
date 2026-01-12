@@ -70,3 +70,20 @@ KMN, Kinmen
 OGA, Ogasawara
 * asiaat07 (since 2025/Sep)
 
+***
+PPP Conversion Workflow
+***
+* log in burstt0
+* download raw data from stations:
+>* cd /home/shared/gnss/raw
+>* ./get_data.py <station_id>
+* convert raw data to rinex:
+>* cd /home/shared/gnss/rinex
+>* ./auto_convert.py ../raw/<raw_txt_file>
+* upload gzipped rinex data to NRCan PPP service (https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ppp.php)
+* download full_output.zip from the email notification and save it on burstt0
+>* cd /home/shared/gnss/ppp
+>* mv ~/Downloads/full_output.zip <e.g. FUS-2025-339_full_output.zip>
+>* (from uploaded data asiaat02_SEPT3390.25O.gz)
+
+
