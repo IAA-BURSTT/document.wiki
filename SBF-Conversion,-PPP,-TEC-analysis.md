@@ -47,3 +47,26 @@ I use the scripts 'extract_tec_azel.py' and 'map_tec.py' to combine and visualiz
 
 
 The example data, the scripts and the results can be found in this [Google Drive folder](https://drive.google.com/drive/folders/1BQT3b-oZEq53i12gGpEmnakWXJfyqY6j?usp=sharing).
+
+
+***
+GNSS RTK module vs. Site
+***
+FUS, Fushan
+* asiaat02 (since 2025-10-16)
+* asiaatb01 (earlier)
+
+LTN, Longtien (Nantou)
+* asiaat09 (since 2026-01-08)
+* asiaat04 (earlier)
+
+GRN, Green Island (Lyudao)
+* asiaat01 (since 2025-12-13)
+* asiaat08 (earlier)
+
+KMN, Kinmen
+* asiaat10 (since 2025/Sep)
+
+OGA, Ogasawara
+* asiaat07 (since 2025/Sep)
+
