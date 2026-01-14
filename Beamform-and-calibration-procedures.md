@@ -69,3 +69,25 @@ Similar to the bf64 version, this version works for data from the bf256 system (
 
 # Earlier approach
 still works. (to be added later)
+
+
+# Work flow for a single FPGA (rudp16)
+* load the 16-bit bitcode (reload_fpga.py --bc cal300 or --bc cal400)
+* record a 16-bit full-baseband data of the Sun
+> assuming data is recorded as <bin_file> = fpga0.yyyymmddHHMMSS.bin
+* run 'save_eigenmode.py' on the 16-bit data
+> save_eigenmode.py <bin_file> -n 32768 [--aref N] [--flim 300 700] [--site SITE] [--rot Degree] [--array <config_file>]\
+> the '--flim 300 700' would be needed if the 16-bit data is recorded for 300-700MHz (cal300)\
+> output files are saved under <out_dir> = fpga0.yyyymmddHHMMSS.bin.eigen.h5.check/
+* copy the antCal.npy file to BFM folder
+> the BFM folder is typically located at /home/ubuntu/rfsoc/python_zcu216/BFM\
+> create a <bfm_ID> folder under BFM/. e.g. <bfm_ID> = GBD_eigen_260114\
+> find the antCal.npy file from the <out_dir> folder and copy it to the <bfm_ID> folder\
+> rename the file as BFM/<bfm_ID>/row01.fpgaXXX.yyyymmddHHMMSS.antCal.npy\
+> XXX is the IP of the FPGA. for example, IP=192.168.40.214, then XXX=214\
+> the file name should match this format: '<bfm_ID>/*.fpgaXXX.*.antCal.npy'
+* reload with the bf16 bitcode
+* run 'zcu216_writeBFM_log.py' to apply the bandpass calibration and write the matrix
+> zcu216_writeBFM_log.py XXX -b <bfm_ID> -t <bfm_type> [--flim 300 700]\
+> the <bfm_type> can be 'idt' for identity matrix (the default is 'pos' for a 1x16 beamform)\
+> again the '--flim 300 700' is needed if the calibration antCal.npy was derived for 300-700MHz
