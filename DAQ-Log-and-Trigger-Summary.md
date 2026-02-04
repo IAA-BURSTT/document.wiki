@@ -320,10 +320,13 @@ An example of the event summary
 
 Upon receiving trigger from the pulse-searching server at the main station via ''sendsocket'' command (TCP/IP), the beamforming server generate a summary for the event.
 
-* How it is called:  rudp*/sock2shmd.c  >>>  /opt/burstt/scripts/genTrigSummary.sh , whicc is symbolic link of /home/ubuntu/shwang/script/genTrigSummary.sh
-* Output : 
-  * (New ver) ~/burstt-log/trigger/trig-[Timestamp]-[Station code]-[Server].json : record station, server, trigger timestamps, DAQ config log (text file below), data files (Not finished yet; to-do)
-  * "~/burstt-log/trigger/trig-[Timestamp]-[Station code]-[Server].txt" : file names of triggered baseband data (Not finished yet; to-do), current DAQ configuration
+How it is generated:  
+1. rudp*/sock2shmd.c  receives a trigger and calls
+2.  /opt/burstt/scripts/genTrigSummary.sh , which is symbolic link of /home/ubuntu/shwang/script/genTrigSummary.sh
+  * Output : 
+    * (New ver) ~/burstt-log/trigger/trig-[Timestamp]-[Station code]-[Server].json : record station, server, trigger timestamps, DAQ config log (text file below), data files (Not finished yet; to-do)
+    * "~/burstt-log/trigger/trig-[Timestamp]-[Station code]-[Server].txt" : file names of triggered baseband data (Not finished yet; to-do), current DAQ configuration
+3. uploaded to burstt12 regularly (using crontab) by /home/ubuntu/shwang/script/uploadDAQLog.sh  (~/burstt-monitor/[station]/trigger) 
 
 An example of trigger summary JSON file from LTN station:
 ```
