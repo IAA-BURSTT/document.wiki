@@ -122,36 +122,50 @@ Then restart the chrony daemon and check its status
 
 (To be updated, now  config/[Stn].JSON is used instead of text file)
 
-station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set to read-only (mode 444).
+* New version: ~/shwang/script/config/StationConfig.json is a symbolic link to ~/shwang/script/config/Stn-[station code].json,
+
 * '''Station ID''': 3-letter uppercase. Tentative ID listed in the table
 ** defined in ''BURSTTConstant.py'' and ''BURSTTConstant.sh''
-** used as log folder name.
-{| class="wikitable" style="text-align:center;"
-! style="background:#FFE5B4" | station code
-! style="background:#FFE5B4" | full name
-|-
-| FUS || Fushan, Ilan
-|-
-| LTN || Longtien, Nantou
-|-
-| FUG || Cape Fuguei
-|-
-| GRN || Green Island
-|-
-| KMN || Kinmen Island
-|-
-| OGW || Ogasawara, Japan
-|-
-| GBD || Gauribidanur, India
-|-
-| PHL || Pahala, Hawaii
-|-
-| PYC || Pyeongchang, Korea
-|}
+
+> [!Important] 
+> The station code will be used as the log folder name, so it MUST be correct to avoid overwriting logs from other station!
+
+
+| station code | full name              |
+|--------------|------------------------|
+| FUS          | Fushan, Ilan           |
+| LTN          | Longtien, Nantou       |
+| FUG          | Cape Fuguei            |
+| GRN          | Green Island           |
+| KMN          | Kinmen Island          |
+| OGW          | Ogasawara, Japan       |
+| GBD          | Gauribidanur, India    |
+| PHL          | Pahala, Hawaii         |
+| PYC          | Pyeongchang, Korea     |
+
+
+For example: Stn-LTN.json contains the essential information:
+```
+{
+	"station"	: 	"LTN",
+	"name" 		: 	"Longtien",
+	"NAnt" 		: 	64,
+	"latitude"	:	"23:42:52.47582",
+	"longitude"	:	"120:49:27.83946",
+	"elevation"	:	880.411,
+	"XYZ"		:	"/data/wsh/config/LONGTIEN_64_dgps.config",
+	"server"	:	[ "burstt5" ],
+	"FPGAIPPrefix" : "192.168.40.",
+	"FPGA"	: [	249, 246, 245, 220 ]
+}
+```
 
 
 * WGS84 coordinates (LATittude, LONgitude, ELeVation)
 ** read from PM3T GNSS RTK module, 海大監測網： [http://140.121.130.224/ http://140.121.130.224/]  module name: ASIAAT*
+
+
+* (Old version) station/StationConfig.txt is a symbolic link to Stn-[station name].txt, and set to read-only (mode 444).
 * Antenna coordinates (XYZ): used for beamforming 
 ** Note: 16-ch beamforming only uses median separation in X coordinate(E-W direction).
 * '''server name (SRV)''': list of servers ($HOSTNAME) running bursttd, separated by ',' without space. 1 server have up to 4 FPGAs.
