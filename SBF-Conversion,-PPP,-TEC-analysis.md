@@ -56,11 +56,12 @@ The example data, the scripts and the results can be found in this [Google Drive
 At the moment (early 2026), two of the RTK modules (asiaat02 and asiaat09) have been modified to also take an external PPS as input signal. This external PPS is the same signal that synchronizes the FPGAs, which comes from the site master clock. Within the RTK module, the PPS is treated as an external event and is saved in the SBF file as ExtEvent1.
 
 To extract the external PPS information, we use the 'bin2asc' tool provided by Septentrio's rxtools:\
-> bin2asc -f <sbf_file> -m ExtEvent1
+> bin2asc -f <sbf_file> -m ExtEvent1 \
+(for burstt0, the binary can be found at /home/shared/local/Septentrio/bin/bin2asc)
 
 Output is saved into '<sbf_file>_SBF_ExtEvent1.txt'. For example, if <sbf_file>='asiaat02_2025-344.txt', then the output is in 'asiaat02_2025-344.txt_SBF_ExtEvent1.txt'.
 
-Example content is shown below:\n
+Example content is shown below: \
 <img width="688" height="105" alt="image" src="https://github.com/user-attachments/assets/a5992085-d747-4e31-92cc-1a65518bc940" />
 
 The columns are:\
