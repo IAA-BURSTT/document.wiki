@@ -1,4 +1,5 @@
-This is my notes on the offline analysis of the GNSS receiver data. Feel free to contact me if you have any questions. -- Kai-Yang (Kyle) Lin (2024/Jul/11)
+This is my notes on the offline analysis of the GNSS receiver data. Feel free to contact me if you have any questions. \
+-- Kai-Yang (Kyle) Lin (2024/Jul/11)
 
 ## Hardware
 We use the PMG3T, a custom-designed unit, from [PMGNSS](http://pmgnss.ddns.net/). The core module is a [Septentrio Mosaic-T](https://www.septentrio.com/en/products/gps/gnss-receiver-modules/mosaic-t). The unit supports locking to an external 10MHz reference clock. Hence the receiver time solution from the GNSS measurements can be interpreted as the error of the reference signal. The operation modes include precise-point positioning (PPP) with a single unit or differential solutions between rover units and the base unit. 
@@ -50,7 +51,29 @@ The example data, the scripts and the results can be found in this [Google Drive
 
 
 ***
-GNSS RTK module vs. Site
+## External PPS recording
+***
+At the moment (early 2026), two of the RTK modules (asiaat02 and asiaat09) have been modified to also take an external PPS as input signal. This external PPS is the same signal that synchronizes the FPGAs, which comes from the site master clock. Within the RTK module, the PPS is treated as an external event and is saved in the SBF file as ExtEvent1.
+
+To extract the external PPS information, we use the 'bin2asc' tool provided by Septentrio's rxtools:\
+> bin2asc -f <sbf_file> -m ExtEvent1
+
+Output is saved into '<sbf_file>_SBF_ExtEvent1.txt'. For example, if <sbf_file>='asiaat02_2025-344.txt', then the output is in 'asiaat02_2025-344.txt_SBF_ExtEvent1.txt'.
+
+Example content is shown below:\n
+<img width="688" height="105" alt="image" src="https://github.com/user-attachments/assets/a5992085-d747-4e31-92cc-1a65518bc940" />
+
+The columns are:\
+TOW [s],WNc [w],Source,Polarity,Offset [s],Offset_TOW,RxClkBias [s],PVTAge [s]
+
+Column 6 (RxClkBias) represents the arrival time of the PPS in RTK receiver's timestamp. It can be compared to the receiver clock error derived from the PPP solution. There is a systematic bias between the two (~10ns). The PPP solution should be more accurate. However, the PPS ExtEvent can be used to remove the large offset (-170us in the example below). The ~10ns offset remains to be calibrated.
+
+<img width="576" height="557" alt="image" src="https://github.com/user-attachments/assets/a3182338-7581-49cf-a1a4-a6bbe6d1520c" />
+
+
+
+***
+## GNSS RTK module vs. Site
 ***
 FUS, Fushan
 * asiaat02 (since 2025-10-16)
@@ -71,7 +94,7 @@ OGA, Ogasawara
 * asiaat07 (since 2025/Sep)
 
 ***
-PPP Conversion Workflow
+## PPP Conversion Workflow
 ***
 * log in burstt0
 * download raw data from stations:
