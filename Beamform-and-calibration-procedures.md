@@ -94,12 +94,14 @@ still works. (to be added later)
 * copy the antCal.npy file to BFM folder
 > the BFM folder is typically located at /home/ubuntu/rfsoc/python_zcu216/BFM\
 > create a <bfm_ID> folder under BFM/. e.g. <bfm_ID> = GBD_eigen_260114\
-> find the antCal.npy file from the <out_dir> folder and copy it to the <bfm_ID> folder\
-> rename the file as BFM/<bfm_ID>/row01.fpgaXXX.yyyymmddHHMMSS.antCal.npy\
+> find the antCals.npz file from the <out_dir> folder and copy it to the <bfm_ID> folder\
+> rename the file as BFM/<bfm_ID>/row01.fpgaXXX.yyyymmddHHMMSS.antCals.npz\
 > XXX is the IP of the FPGA. for example, IP=192.168.40.214, then XXX=214\
-> the file name should match this format: '<bfm_ID>/*.fpgaXXX.*.antCal.npy'
+> the file name should match this format: '<bfm_ID>/*.fpgaXXX.*.antCals.npz'
 * reload with the bf16 bitcode
-* run 'zcu216_writeBFM_log.py' to apply the bandpass calibration and write the matrix
-> zcu216_writeBFM_log.py XXX -b <bfm_ID> -t <bfm_type> [--flim 300 700]\
+* run 'zcu216_writeBFM_log.py' with options '--cal3 [--adjust]' to apply the bandpass calibration and write the matrix
+> zcu216_writeBFM_log.py XXX -b <bfm_ID> -t <bfm_type> [--flim 300 700] --cal3 [--adjust]\
 > the <bfm_type> can be 'idt' for identity matrix (the default is 'pos' for a 1x16 beamform)\
-> again the '--flim 300 700' is needed if the calibration antCal.npy was derived for 300-700MHz
+> again the '--flim 300 700' is needed if the calibration antCal.npy was derived for 300-700MHz\
+> the --cal3 uses the new antCals.npz calibration information\
+> the --adjust will optionally auto-adjust weighting between antennas according to the latest FPGA spectrum.
