@@ -1,14 +1,20 @@
 # Update to new approach (as of 260323)
 
 ### additional information saved per FPGA
-With 'save_eigenmode.py', the amplitude and phase corrections derived from a snapshot of the Sun (16-bit) observation now include a *.antCals.npz file. The amplitude correction is saved as the array 'normCorr', and the phase correction saved as the array 'phiCorr'. Both are intended to be multiplied to the beamform matrix directly. Specifically, the 'phiCorr' saves the full complex response of each antenna (mainly the instrument delay, but also phase distortion due to a filter), phase only. The 'normCorr' $= abs(V) / auto * wt\\_SEFD$, where V is the leading eigenvector, auto is the amplitude of each antenna, and wt_SEFD = 1/SEFD is the relative weighting according to the SEFD of each antenna. The component arrays are also saved in the .npz file.
+* With 'save_eigenmode.py', the amplitude and phase corrections derived from a snapshot of the Sun (16-bit) observation now include a *.antCals.npz file. The amplitude correction is saved as the array 'normCorr', and the phase correction saved as the array 'phiCorr'. Both are intended to be multiplied to the beamform matrix directly.\
+Specifically, the 'phiCorr' saves the full complex response of each antenna (mainly the instrument delay, but also phase distortion due to a filter), phase only.\
+The 'normCorr' $= abs(V) / auto * wt\\_SEFD$, where V is the leading eigenvector, auto is the amplitude of each antenna, and wt_SEFD = 1/SEFD is the relative weighting according to the SEFD of each antenna. The component arrays are also saved in the .npz file.
 
-Similar to the new approach (ver. 240813 below), please copy the .antCals.npz to a subfolder in burstt15:/home/ubuntu/BFM/. 
+* Similar to the new approach (ver. 240813 below), please copy the .antCals.npz to a subfolder in burstt15:/home/ubuntu/BFM/. 
 
-With 'zcu216_writeBFM_log.py', a corresponding option '--cal3' will try to locate the .antCals.npz files from the specified subfolder in BFM/ and use the 'normCorr' and 'phiCorr' for calibration.
+* With 'zcu216_writeBFM_log.py', a corresponding option '--cal3' will try to locate the .antCals.npz files from the specified subfolder in BFM/ and use the 'normCorr' and 'phiCorr' for calibration.
 
-Additionally, 'zcu216_writeBFM_log.py' now also accepts an option '--adjust'. This option looks up the latest spectra (of the FPGA being operated on) and compares the relative gain between antennas with that saved in the calibration. The difference is used to adjust the weighting between antennas. If the gain is lowered by more than a factor of 3 (i.e. the amplitude will need to be multiplied by more than a factor of 3 compared to the calibration), then this antenna is flagged.
+* Additionally, 'zcu216_writeBFM_log.py' now also accepts an option '--adjust'. This option looks up the latest spectra (of the FPGA being operated on) and compares the relative gain between antennas with that saved in the calibration. The difference is used to adjust the weighting between antennas. If the gain is lowered by more than a factor of 3 (i.e. the amplitude will need to be multiplied by more than a factor of 3 compared to the calibration), then this antenna is flagged.
 
+* With 'second_cal64.py', similar 'normCorr' and 'phiCorr' arrays are now saved in as 'solution_2ndCal.npz' within the 'cal_YYYYmmddHHMMSS.check' output folder.\
+On burstt5, the output folder is copied to '/burstt5/disk1/2nd_cal/'.
+
+* in 'rudp64_wrbd_3/', the 'write_2nd_matrix_64_log.py' has been updated to accept '--dcal \<DIR\>'. The \<DIR\> is the full path to the directory containing the 'solution_2ndCal.npz' file generated from the previous step.
 
 # New approach (as of 240813)
 
