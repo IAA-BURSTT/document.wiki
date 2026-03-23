@@ -12,6 +12,7 @@ The 'normCorr' $= abs(V) / auto * wt\\_SEFD$, where V is the leading eigenvector
 * Additionally, 'zcu216_writeBFM_log.py' now also accepts an option '--adjust'. This option looks up the latest spectra (of the FPGA being operated on) and compares the relative gain between antennas with that saved in the calibration. The difference is used to adjust the weighting between antennas. If the gain is lowered by more than a factor of 3 (i.e. the amplitude will need to be multiplied by more than a factor of 3 compared to the calibration), then this antenna is flagged.
 
 ### updates to second_cal and write_2nd_matrix
+
 * With 'second_cal64.py', similar 'normCorr' and 'phiCorr' arrays are now saved in as 'solution_2ndCal.npz' within the 'cal_YYYYmmddHHMMSS.check' output folder.\
 On burstt5, the output folder is copied to '/burstt5/disk1/2nd_cal/'.
 
