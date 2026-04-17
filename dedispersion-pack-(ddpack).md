@@ -8,7 +8,7 @@ Post 1st-beamformed baseband data are currently stored to enable optimization of
 ![86E3CA77-1FA9-43A2-9E98-3D7E89DFCE32_1_105_c](https://github.com/user-attachments/assets/70b18e12-0b53-4663-8acf-36f72635baf2)
 ![AE16FC66-9718-4276-98F4-469CC8D7D0D1_1_105_c](https://github.com/user-attachments/assets/52d154c8-4f86-43d7-89ed-3d99016d12f9)
 
-# ddpack usage
+# Usage: ddpack
 ## 1. SSH login to burstt11/12/13/14/16
 At this moment(2026/04/17), ddpack is available on burstt11/12/13/14/16. 
 In this work, we use burstt14 because this server has enough free HDD storage space.
@@ -67,3 +67,18 @@ Building on this organized data structure, the auto_ddpack_ver3.0.py script ex
 `20260303_111553.75Z 20260303_112709.59Z ... 20260318_111820.904Z`
 
 **[Pipeline Completed] All steps finished successfully!!**
+
+# Usage: Pulse Offline Analysis
+First, follow the manual above from [1]SSH-login to [6]Link the triggered baseband data.
+
+The `auto_beamform_FUSHAN_fix_ver4.0.py` script performs offline pulse analysis on triggered baseband data, with a focus on incoherent dedispersion and secondary beamforming toward a target source. It takes a CSV file containing event information and optionally restricts processing to a specified time range (`--tstart`, `--tend`, in UTC), enabling selective reanalysis of detected events.
+
+This script operates on pre-identified baseband segments and applies a second-stage beamforming process to refine the signal extraction. The beamforming is implemented using an optimized pipeline that combines Chih-Yi’s fast assembly code with Kyle’s second beamforming optimization, improving both computational efficiency and signal quality.
+
+Users can specify the output directory for processed data products (in `.npz` format) via the `--odir` option. Additionally, the `--dcal` flag enables the use of precomputed calibration solutions (`solution_2ndCal.npz`), allowing for more accurate beamforming by correcting instrumental phase and amplitude variations.
+
+Overall, this script serves as a high-precision post-processing step that enhances detected pulses through dedispersion and refined beamforming, forming a critical component of the offline analysis pipeline.
+
+```bash
+(bursttda) [hmasaoka@burstt14 bin]$ nohup python auto_beamform_FUSHAN_fix_ver4.0.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' &
+```
