@@ -74,7 +74,9 @@ The `link_event_files_ver2.2.py` script serves as a preprocessing step that lo
 ## 7. Reduce the data size with ddpack
 Building on this organized data structure, the auto_ddpack_ver3.0.py script executes the full event processing pipeline in sequence, including linking, triggering, and beamforming stages. It uses the same CSV-based event selection and time-range filtering, while additionally allowing users to specify the observing station (--station) to automatically configure station-dependent parameters. Output destinations for intermediate and final products are controlled via --odir_ddpack and --odir_npz. For flexible workflow management, users can skip specific steps such as ddpack processing (--skip-ddpack) or preview the execution using --dry-run.
 
-`(bursttda) [<user_name>@burstt14 bin]$ python auto_ddpack_ver3.0.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "Fushan" --odir_ddpack "/burstt14/disk12/dddata" --odir_npz "/burstt14/disk12/auto_bf" [--skip-ddpack] [--dry-run]`
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ python auto_ddpack_ver3.0.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "Fushan" --odir_ddpack "/burstt14/disk12/dddata" --odir_npz "/burstt14/disk12/auto_bf" [--skip-ddpack] [--dry-run]
+```
 
 ### Check the results
 
