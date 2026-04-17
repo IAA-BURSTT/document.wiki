@@ -13,27 +13,37 @@ Post 1st-beamformed baseband data are currently stored to enable optimization of
 At this moment(2026/04/17), ddpack is available on burstt11/12/13/14/16. 
 In this work, we use burstt14 because this server has enough free HDD storage space.
 
-`[terminal] ssh <user_name>@burstt14`
+```bash
+[terminal] ssh <user_name>@burstt14
+```
 
 If you don’t have any access to BURSTT servers, please request to create your BURSTT account.
 Contact: Sam (hctseng@tiara.sinica.edu.tw)
 
 ## 2. Move to a work directory
 
-`[<user_name>@burstt14 ~]$ cd /data/<user_name>/analysis/ddpacktrigger/bin`
+```bash
+[<user_name>@burstt14 ~]$ cd /data/<user_name>/analysis/ddpacktrigger/bin
+```
 
 If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can copy it from burstt13.
 
-`[<user_name>@burstt14 ~]$ rsync -avh <user_name>@burstt13:/data/hmasaoka/packages/ddpacktrigger /data/<user_name>/analysis`
+```bash
+[<user_name>@burstt14 ~]$ rsync -avh <user_name>@burstt13:/data/hmasaoka/packages/ddpacktrigger /data/<user_name>/analysis
+```
 
 * bin; Basic scripts
 * beamform; Chih-Yi's Fast Python code for reading data and 2nd beamforming
 
 ## 3. Activate bursttda for analysis environment
 
-`[<user_name>@burstt14 bin]$ source ./start_bashrc.example`
+```bash
+[<user_name>@burstt14 bin]$ source ./start_bashrc.example
+```
 
-`[<user_name>@burstt14 bin]$ bda`
+```bash
+[<user_name>@burstt14 bin]$ bda
+```
 
 `(bursttda) [<user_name>@burstt14 bin]$ `
 
@@ -46,14 +56,18 @@ If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can c
 
 ## 5. Send the trigger information CSV file to burstt14
 
-`[terminal] rsync -avh <CSVfile_path> <user_name>@burstt14:/data/<user_name>/analysis/ddpacktrigger/bin`
+```bash
+[terminal] rsync -avh <CSVfile_path> <user_name>@burstt14:/data/<user_name>/analysis/ddpacktrigger/bin
+```
 
 ## 6. Link the triggered baseband data
 The event processing workflow is composed of two complementary scripts: `link_event_files_ver2.2.py` and `auto_pipeline_ver3.0.py`, which together enable efficient and automated handling of triggered events. Together, these scripts provide a structured and flexible framework for end-to-end processing of triggered events, from raw data organization to final data products, while maintaining reproducibility and operational safety.
 
 The `link_event_files_ver2.2.py` script serves as a preprocessing step that locates and organizes raw data files associated with each event. Using EventID timestamps from an input CSV file, it searches across mounted storage disks and creates symbolic links, grouping relevant files into event-specific directories. The script supports flexible data selection through time-range filtering (`--tstart`, `--tend`), optional source selection (`--src`), and a configurable tolerance for timestamp mismatches (`--shift-max`). It also provides debugging (`--debug`) and simulation (`--dry-run`) modes to ensure safe and transparent operation.
 
-`(bursttda) [hmasaoka@burstt14 test]$ python link_event_filesFUSHAN_ver2.2.py triggers_pulsar_events_20260417094500.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --src 'crab' [--dry-run]`
+```bash
+(bursttda) [hmasaoka@burstt14 test]$ python link_event_filesFUSHAN_ver2.2.py triggers_pulsar_events_20260417094500.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --src 'crab' [--dry-run]
+```
 
 ## 7. Reduce the data size with ddpack
 Building on this organized data structure, the auto_ddpack_ver3.0.py script executes the full event processing pipeline in sequence, including linking, triggering, and beamforming stages. It uses the same CSV-based event selection and time-range filtering, while additionally allowing users to specify the observing station (--station) to automatically configure station-dependent parameters. Output destinations for intermediate and final products are controlled via --odir_ddpack and --odir_npz. For flexible workflow management, users can skip specific steps such as ddpack processing (--skip-ddpack) or preview the execution using --dry-run.
@@ -62,7 +76,9 @@ Building on this organized data structure, the auto_ddpack_ver3.0.py script ex
 
 ### Check the results
 
-`(bursttda) [<user_name>@burstt14 bin]$ ls`
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ ls
+```
 
 `20260303_111553.75Z 20260303_112709.59Z ... 20260318_111820.904Z`
 
@@ -80,5 +96,5 @@ Users can specify the output directory for processed data products (in `.npz` 
 Overall, this script serves as a high-precision post-processing step that enhances detected pulses through dedispersion and refined beamforming, forming a critical component of the offline analysis pipeline.
 
 ```bash
-(bursttda) [hmasaoka@burstt14 bin]$ nohup python auto_beamform_FUSHAN_fix_ver4.0.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' &
+(bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_FUSHAN_fix_ver4.0.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' &
 ```
