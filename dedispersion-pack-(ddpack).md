@@ -68,7 +68,7 @@ The event processing workflow is composed of two complementary scripts: `link_e
 The `link_event_files_ver2.2.py` script serves as a preprocessing step that locates and organizes raw data files associated with each event. Using EventID timestamps from an input CSV file, it searches across mounted storage disks and creates symbolic links, grouping relevant files into event-specific directories. The script supports flexible data selection through time-range filtering (`--tstart`, `--tend`), optional source selection (`--src`), and a configurable tolerance for timestamp mismatches (`--shift-max`). It also provides debugging (`--debug`) and simulation (`--dry-run`) modes to ensure safe and transparent operation.
 
 ```bash
-(bursttda) [hmasaoka@burstt14 test]$ python link_event_filesFUSHAN_ver2.2.py triggers_pulsar_events_20260417094500.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --src 'crab' [--dry-run]
+(bursttda) [<user_name>@burstt14 bin]$ python link_event_filesFUSHAN_ver2.2.py triggers_pulsar_events_20260417094500.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --src 'crab' [--dry-run]
 ```
 
 ## 7. Reduce the data size with ddpack
