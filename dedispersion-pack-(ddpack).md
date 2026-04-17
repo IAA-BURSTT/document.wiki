@@ -45,7 +45,9 @@ If there’s no directory of /data/<user_name>/analysis/ddpacktrigger, you can c
 [<user_name>@burstt14 bin]$ bda
 ```
 
-`(bursttda) [<user_name>@burstt14 bin]$ `
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ 
+```
 
 ## 4. Download a trigger information CSV file from BURSTT Web monitor
 
