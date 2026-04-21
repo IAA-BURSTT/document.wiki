@@ -127,9 +127,7 @@ See the manual steps:
 - CSV file containing event information (e.g., time, DM, beam ID)
 
 **Optional**
-- Time selection (UTC):
--- --tstart
--- --tend
+- Time selection (UTC): --tstart, --tend
 
 ## Basic Usage
 ```bash
