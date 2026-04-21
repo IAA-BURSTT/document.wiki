@@ -88,7 +88,7 @@ Building on this organized data structure, the auto_ddpack_ver3.0.py script ex
 
 **[Pipeline Completed] All steps finished successfully!!**
 
-# Usage: Pulse Offline Analysis
+# Usage: Pulse Offline Analysis (bf256)
 First, follow the manual above from [1]SSH-login to [6]Link the triggered baseband data.
 
 The `auto_beamform_FUSHAN_fix_ver4.0.py` script performs offline pulse analysis on triggered baseband data, with a focus on incoherent dedispersion and secondary beamforming toward a target source. It takes a CSV file containing event information and optionally restricts processing to a specified time range (`--tstart`, `--tend`, in UTC), enabling selective reanalysis of detected events.
@@ -101,4 +101,17 @@ Overall, this script serves as a high-precision post-processing step that enhanc
 
 ```bash
 (bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_FUSHAN_fix_ver4.1.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' &
+```
+
+# Usage: Pulse Offline Analysis (bf16)
+First, follow the manual above from [1]SSH-login to [6]Link the triggered baseband data.
+
+The `auto_beamform_bf16_fix_ver5.0.1.py` script performs offline pulse analysis on triggered baseband data, with a focus on incoherent dedispersion and secondary beamforming toward a target source. It takes a CSV file containing event information and optionally restricts processing to a specified time range (`--tstart`, `--tend`, in UTC), enabling selective reanalysis of detected events.
+
+This script operates on pre-identified baseband segments. Users can specify the output directory for processed data products (in `.npz` format) via the `--odir` option. Additionally, the `--dcal` flag enables the use of precomputed calibration solutions (`solution_2ndCal.npz`), allowing for more accurate beamforming by correcting instrumental phase and amplitude variations.
+
+Overall, this script serves as a high-precision post-processing step that enhances detected pulses through dedispersion and refined beamforming, forming a critical component of the offline analysis pipeline.
+
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_bf16_fix_ver5.0.1.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "OGA16" --beam 0 &
 ```
