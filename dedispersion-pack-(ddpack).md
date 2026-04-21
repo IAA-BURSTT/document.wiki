@@ -104,14 +104,88 @@ Overall, this script serves as a high-precision post-processing step that enhanc
 ```
 
 # Usage: Pulse Offline Analysis (bf16)
-First, follow the manual above from [1]SSH-login to [6]Link the triggered baseband data.
 
-The `auto_beamform_bf16_fix_ver5.0.1.py` script performs offline pulse analysis on triggered baseband data, with a focus on incoherent dedispersion and secondary beamforming toward a target source. It takes a CSV file containing event information and optionally restricts processing to a specified time range (`--tstart`, `--tend`, in UTC), enabling selective reanalysis of detected events.
+## Overview
+`auto_beamform_OGA16_fix_ver5.0.1.py` is an offline analysis tool designed for triggered baseband data. It performs:
+- Incoherent dedispersion
+to enhance and reconstruct transient signals (e.g., pulsars, FRBs) with higher precision.
+The script reads a CSV file containing event information and optionally filters events by time range. It is a key component of the BURSTT offline analysis pipeline.
 
-This script operates on pre-identified baseband segments. Users can specify the output directory for processed data products (in `.npz` format) via the `--odir` option. Additionally, the `--dcal` flag enables the use of precomputed calibration solutions (`solution_2ndCal.npz`), allowing for more accurate beamforming by correcting instrumental phase and amplitude variations.
+## Prerequisites
+Before running this script, complete the following steps:
+- SSH login
+- Data access setup
+- Trigger data retrieval
+- Linking triggered baseband files
 
-Overall, this script serves as a high-precision post-processing step that enhances detected pulses through dedispersion and refined beamforming, forming a critical component of the offline analysis pipeline.
+See the manual steps:
+[1] SSH-login → [6] Link the triggered baseband data
 
+## Input
+**Required**
+- csvfile
+- CSV file containing event information (e.g., time, DM, beam ID)
+
+**Optional**
+- Time selection (UTC):
+-- --tstart
+-- --tend
+
+## Basic Usage
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_OGA16_fix_ver5.0.1.py triggers.csv
+```
+
+## Examples
+Restrict to a time range
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_OGA16_fix_ver5.0.1.py triggers.csv --tstart 2025-10-01T00:00:00 --tend   2025-10-01T01:00:00
+```
+
+Specify beam and output directory
+```bash
+(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_OGA16_fix_ver5.0.1.py triggers.csv --beam 3 --odir results
+```
+
+Practical command line
 ```bash
 (bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_bf16_fix_ver5.0.1.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "OGA16" --beam 0 &
 ```
+
+## Command Line Interface
+```bash
+parser = argparse.ArgumentParser(
+    prog="auto_beamform_OGA16_fix_ver5.0.1.py",
+    usage=(
+        "%(prog)s <csvfile> "
+        "[--tstart YYYY-MM-DDTHH:MM:SS] "
+        "[--tend YYYY-MM-DDTHH:MM:SS] "
+        "[--odir DIR] [--beam N] [--nblock N] "
+        "[--station {OGA16,KNM16,PYN16}]"
+    ),
+    description=(
+        "Second-stage beamforming & incoherent dedispersion tool\n"
+        "for triggered baseband data (bf16 mode)."
+    ),
+    formatter_class=argparse.RawTextHelpFormatter
+)
+```
+
+## Calibration (Optional)
+If a calibration file is available:
+```bash
+solution_2ndCal.npz
+```
+the script can apply phase/amplitude corrections during 2nd beamforming, improving signal quality.
+
+## Notes
+- --beam should be determined using the BURSTT beam simulator.
+- Increasing --secWin ensures the full pulse is captured.
+- --nSum controls time resolution vs. S/N trade-off.
+
+## Pipeline Context
+This script is used after:
+```bash
+Trigger detection → Baseband extraction → This script
+```
+It represents the final high-precision reconstruction step for transient signals.
