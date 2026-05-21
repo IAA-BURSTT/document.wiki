@@ -1,4 +1,4 @@
-[ver3.2.0]
+[ver3.4.0]
 
 # Abstract
 
@@ -10,7 +10,7 @@ Post 1st-beamformed baseband data are currently stored to enable optimization of
 
 # Usage: ddpack
 ## 1. SSH login to burstt11/12/13/14/16
-At this moment(2026/04/17), ddpack is available on burstt11/12/13/14/16. 
+At this moment(2026/05/21), ddpack is available on burstt11/12/13/14/16. 
 In this work, we use burstt14 because this server has enough free HDD storage space.
 
 ```bash
@@ -75,7 +75,7 @@ The `link_event_files_ver2.4.py` script serves as a preprocessing step that lo
 Building on this organized data structure, the auto_ddpack_ver3.0.py script executes the full event processing pipeline in sequence, including linking, triggering, and beamforming stages. It uses the same CSV-based event selection and time-range filtering, while additionally allowing users to specify the observing station (--station) to automatically configure station-dependent parameters. Output destinations for intermediate and final products are controlled via --odir_ddpack and --odir_npz. For flexible workflow management, users can skip specific steps such as ddpack processing (--skip-ddpack) or preview the execution using --dry-run.
 
 ```bash
-(bursttda) [<user_name>@burstt14 bin]$ python auto_ddpack_ver3.1.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "Fushan" --odir_ddpack "/burstt14/disk12/dddata" --odir_npz "/burstt14/disk12/auto_bf" [--skip-ddpack] [--dry-run]
+(bursttda) [<user_name>@burstt14 bin]$ python auto_ddpack_ver3.3.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "Fushan" --odir_ddpack "/burstt14/disk12/dddata" --odir_npz "/burstt14/disk12/auto_bf" [--skip-ddpack] [--dry-run]
 ```
 
 ### Check the results
@@ -100,13 +100,13 @@ Users can specify the output directory for processed data products (in `.npz` 
 Overall, this script serves as a high-precision post-processing step that enhances detected pulses through dedispersion and refined beamforming, forming a critical component of the offline analysis pipeline.
 
 ```bash
-(bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_FUSHAN_fix_ver4.1.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' &
+(bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_FUSHAN_fix_ver4.4.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' &
 ```
 
 # Usage: Pulse Offline Analysis (bf16)
 
 ## Overview
-`auto_beamform_OGA16_fix_ver5.0.1.py` is an offline analysis tool designed for triggered baseband data. It performs:
+`auto_beamform_bf16_fix_ver5.1.0.py` is an offline analysis tool designed for triggered baseband data. It performs:
 - Incoherent dedispersion
 to enhance and reconstruct transient signals (e.g., pulsars, FRBs) with higher precision.
 The script reads a CSV file containing event information and optionally filters events by time range. It is a key component of the BURSTT offline analysis pipeline.
@@ -131,29 +131,29 @@ See the manual steps:
 
 ## Basic Usage
 ```bash
-(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_OGA16_fix_ver5.0.1.py triggers.csv
+(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_bf16_fix_ver5.1.0.py triggers.csv --station "OGA16"
 ```
 
 ## Examples
 Restrict to a time range
 ```bash
-(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_OGA16_fix_ver5.0.1.py triggers.csv --tstart 2025-10-01T00:00:00 --tend   2025-10-01T01:00:00
+(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_bf16_fix_ver5.1.0.py triggers.csv --tstart 2025-10-01T00:00:00 --tend 2025-10-01T01:00:00 --station "OGA16"
 ```
 
 Specify beam and output directory
 ```bash
-(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_OGA16_fix_ver5.0.1.py triggers.csv --beam 3 --odir results
+(bursttda) [<user_name>@burstt14 bin]$ python auto_beamform_bf16_fix_ver5.1.0.py triggers.csv --beam 3 --odir results
 ```
 
 Practical command line
 ```bash
-(bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_bf16_fix_ver5.0.1.py triggers_pulsar_events_20260417094500_linked_files.csv --tstart '2026-03-01T00:00:00' --tend '2026-04-01T00:00:00' --station "OGA16" --beam 0 &
+(bursttda) [<user_name>@burstt14 bin]$ nohup python auto_beamform_bf16_fix_ver5.1.0.py ../triggers_pulsar_events_20251229130000.csv --tstart "2025-11-28T17:00:00" --tend "2025-11-28T18:00:00" --freq_ref 400. --beam 12 --nblock 40 --station "OGA16"& 
 ```
 
 ## Command Line Interface
 ```bash
 parser = argparse.ArgumentParser(
-    prog="auto_beamform_OGA16_fix_ver5.0.1.py",
+    prog="auto_beamform_bf16_fix_ver5.1.0.py",
     usage=(
         "%(prog)s <csvfile> "
         "[--tstart YYYY-MM-DDTHH:MM:SS] "
