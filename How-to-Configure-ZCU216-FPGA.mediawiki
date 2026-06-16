@@ -364,6 +364,25 @@ Check if dnsmasq assign IP to the FPGA
 For example, at frblab3,
  1684199012 0a:4c:50:41:43:45 192.168.40.220 * ff:50:41:43:45:00:01:00:01:28:1b:5e:4a:0a:4c:50:41:43:41
 
+===Run MTS failed (unsync inputs)===
+Solution: try to reload the bitcode with or without  --quickclock 
+
+
+Error message like:
+<pre>
+Run MTS ... 
+
+Traceback (most recent call last):
+  File "zcu216_100g_config2_log.py", line 623, in <module>
+    rfdc_zcu216.run_mts()  
+  File "/opt/python/miniconda3/envs/rfsoc/lib/python3.6/site-packages/casperfpga-0.4.4.dev1041+rfsocs.rfdc.mts.04a685d-py3.6-linux-x86_64.egg/casperfpga/rfdc.py", line 383, in run_mts
+    reply, informs = t.katcprequest(name='rfdc-run-mts', request_timeout=t._timeout, request_args=args)
+  File "/opt/python/miniconda3/envs/rfsoc/lib/python3.6/site-packages/casperfpga-0.4.4.dev1041+rfsocs.rfdc.mts.04a685d-py3.6-linux-x86_64.egg/casperfpga/transport_katcp.py", line 283, in katcprequest
+    (request.name, self.host, request, reply))
+casperfpga.transport_katcp.KatcpRequestFail: Request rfdc-run-mts on host 192.168.40.249 failed.
+	Request: ?rfdc-run-mts 15
+	Reply: !rfdc-run-mts fail mts\_sync\_fail,\_error\_code\_0x00000080
+</pre>
 
 ===conda environment not found===
 to check all available environments
