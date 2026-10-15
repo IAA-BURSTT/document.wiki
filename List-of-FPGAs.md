@@ -2,7 +2,7 @@ The FPGA ID listed below represents the last part of the IP address: 192.168.40.
 
 ## FUS/Fushan
 ### rfsoc control: burstt15 (10.24.121.115)
-* row01: 223
+* row01: 109
 * row02: 224
 * row03: 222
 * row04: 229
@@ -16,8 +16,8 @@ The FPGA ID listed below represents the last part of the IP address: 192.168.40.
 * row12: 248
 * row13: 116 (previously 111)
 * row14: 108
-* row15: 109
-* row16: 104
+* row15/row16: 121
+* row16: 
 
 * row17: 251
 
@@ -32,20 +32,26 @@ The FPGA ID listed below represents the last part of the IP address: 192.168.40.
 
 ## GRN/Green Island
 ### rfsoc control: burstt6 (10.22.121.105)
-* row01: 118
+* row01: 106
 * row02: 119
-* row03: 106
+* row03: 104
 * row04: 113
 
 
 ## KMN/Kinmen
-### rfsoc control: burstt9 (10.99.99.118)
+### rfsoc control: burstt1 (10.99.99.119)
 * row01: 125
+
+
+## LAN/Lanyang
+### rfsoc control: burstt2 (10.24.121.102)
+* row01: 123
 
 
 ## OGA/Ogasawara
 ### rfsoc control: burstto1 (wireguard n/a)
-* row01: 133.40.44.187 (internally, 232)
+* row01: 133.40.44.166 (internally, 232)
+* row02: 133.40.44.167 (internally, ---)
 
 
 ## GBD/Gauribidanuru
@@ -59,8 +65,8 @@ The FPGA ID listed below represents the last part of the IP address: 192.168.40.
 
 
 ## PYC/Pyeongchang
-### rfsoc control: bursttp1 (???)
-* row01: ???
+### rfsoc control: bursttp1 (10.99.99.144)
+* row01: 122
 
 
 ## B3/ASIAA
