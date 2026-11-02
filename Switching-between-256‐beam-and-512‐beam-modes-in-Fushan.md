@@ -45,6 +45,10 @@
 > * sudo ./tx_run_burstt16.sh
 > * Ctrl-a d  (detach the screen)
 > * cd /home/ubuntu/burstt512; ./start_trigger.py
+
+** Important **
+> * Verify that the correct packets are being routed to the correct network interfaces. If the process is waiting for a packet that never comes, it would be locked in the 'D' state and can not be killed. It would also prevent attempts to restart the process. The only solution seems to be rebooting the receiving server.
+
 2. [**burstt12**] special treatment of trigger for burstt12 only
 > * (as user ubuntu) cd /home/ubuntu/burstt512; ./stop_trigger.py
 > * (start a new terminal) ssh <your_id>@burstt12
@@ -67,6 +71,7 @@
 > actually runs /home/ubuntu/rudp256_300m/sendsocket\
 > will save baseband data in /burstt1?/disk*/baseband/\
 > example: /burstt11/disk11/baseband/baseband1_order13_20261020_151300Z
+
 2. [**burstt16, 15, 12, 11**] save some intensity snapshots
 > * cd /burstt11/disk1/at_script
 > * example script: at_inten512_test.sh (copy and modify this script for a test)
