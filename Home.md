@@ -27,6 +27,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[Fushan - start procedure after shutdown]]
 
+[[Switching between 256‐beam and 512‐beam modes in Fushan]]
+
 [[Hawaii - RFSOC quickstart]]
 
 --
