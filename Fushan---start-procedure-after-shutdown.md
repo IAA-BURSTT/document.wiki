@@ -1,3 +1,5 @@
+**Current procedure (Dec 2026): see [[Fushan - bf256 restart after power outage]]. The steps below use the old server names.**
+
 We will use this page to archive the start procedure after a system shutdown. Older procedures will be put at the bottom of the page, while newer updates will be kept at the top.
 
 

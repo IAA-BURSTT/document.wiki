@@ -25,6 +25,8 @@ Welcome to the BURSTT public Document wiki page. This place is under constructio
 
 [[Beamform and calibration procedures]]
 
+[[Fushan - bf256 restart after power outage]]
+
 [[Fushan - start procedure after shutdown]]
 
 [[Switching between 256‐beam and 512‐beam modes in Fushan]]
