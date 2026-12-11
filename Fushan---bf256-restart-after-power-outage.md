@@ -140,7 +140,8 @@ cd /data/run_bonsai/bf256
 
 ## 7. After the restart
 
-* The hourly intensity recording (`intensity2disk256.py`) and the other scheduled jobs run from the ubuntu crontab on each server, so they resume by themselves.
+* Scheduled jobs resume by themselves. The ubuntu crontab on each server (a copy is in `/data/burstt-log/crontab_ubuntu.txt`) runs `at_rebin_inten.sh` at 23:30, which queues the next day's hourly `intensity2disk256.py` jobs with `at`, and `at_CygA.sh` at 10:00, which queues the calibrator repointing for the day. The `at` queue survives a reboot.
+* **Check the 2nd-beamform command.** `last.write_2nd_matrix_256_amx_channel_log.py.cmd` records the most recent call, including the temporary Cyg A / Cas A repointing from `at_CygA.sh`. If the outage happened during one of those 3-hour windows, the submit script restores the repointed matrix. Compare the file with the default command in `at_CygA.sh` and, if needed, rerun the default `write_2nd_matrix_256_amx_channel_log.py --auto ...` on each receiver.
 * Check that the disks cross-mount and that `/burstt_data2` is mounted on every server.
 * Note in the DAQ log which rows were reloaded.
 
